@@ -121,6 +121,9 @@ The application uses browser History API routes such as `/continue`,
 `index.html` as the fallback for unknown paths so direct links and browser
 refreshes load the SPA correctly.
 
+The live site runs on Cloudflare Workers. Cloudflare builds and deploys it from
+this repository on every push to `main`.
+
 ### Content Security Policy
 
 `npm run build` injects a `Content-Security-Policy` meta tag into `dist/index.html`
