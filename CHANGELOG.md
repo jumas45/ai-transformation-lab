@@ -6,6 +6,10 @@ The format is based on Keep a Changelog.
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-26
+
+First public release.
+
 ### Changed
 
 - Agents in Production is the scenario selected when the app opens. Every other
