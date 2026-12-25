@@ -1,0 +1,3733 @@
+{
+ "title": "Bramwell Industrial Parts Modernization",
+ "summary": "A 45-year-old industrial parts distributor running on spreadsheets and legacy software attempts to move to a cloud data platform and automated software agents without halting daily shipments.",
+ "industry": "Industrial Distribution",
+ "mandate": "Replace manual spreadsheet workflows with a unified data platform and automated agents within 18 months while keeping on-time delivery above 96%.",
+ "constraints": [
+  "4,200 active spreadsheets run pricing, inventory, and reordering",
+  "20-year-old core order system with no modern data connections",
+  "Long-tenured branch staff skeptical of automated tools"
+ ],
+ "startingCapital": 15000000,
+ "startingMetrics": {
+  "valueOutlook": 35,
+  "deliveryMomentum": 28,
+  "workforceTrust": 56,
+  "riskExposure": 48,
+  "governanceMaturity": 42,
+  "technicalResilience": 26,
+  "leadershipAlignment": 52,
+  "transformationDebt": 54
+ },
+ "scoringWeights": {
+  "valueOutlook": 16.5,
+  "deliveryMomentum": 12.5,
+  "workforceTrust": 16.5,
+  "riskExposure": 8.5,
+  "governanceMaturity": 8.5,
+  "technicalResilience": 16.5,
+  "leadershipAlignment": 8.5,
+  "transformationDebt": 12.5
+ },
+ "stages": [
+  {
+   "title": "Untangle the spreadsheets",
+   "questions": [
+    {
+     "title": "Pricing agents on messy sheets",
+     "decision": "Decide how to begin moving 4,200 branch spreadsheets onto the new cloud data platform.",
+     "tension": "Launching automated pricing agents now versus cleaning the underlying data first",
+     "stakeholder": "Chief Information Officer",
+     "briefing": "Twelve regional branches price industrial valves using 340 separate spreadsheets. The sales chief wants automated quoting agents live before the spring trade show, while engineers warn that part numbers do not match across branches.",
+     "deadline": "movable",
+     "evidenceFavors": 1,
+     "evidence": [
+      {
+       "type": "operations",
+       "title": "Part-number audit",
+       "summary": "38% of active part codes have two or more conflicting prices across branch sheets.",
+       "detail": "In a sample of 500 quotes, an agent reading raw branch sheets quoted below cost 19% of the time because of outdated discount columns."
+      },
+      {
+       "type": "brief",
+       "title": "The date",
+       "summary": "What the team has been told about timing.",
+       "detail": "The sales chief picked the spring trade show in 6 weeks so he could show a live demo on stage. No customer contract depends on that date, and the booth already has a recorded video."
+      }
+     ],
+     "options": [
+      {
+       "title": "Standardize part codes in the cloud platform first",
+       "summary": "Build one clean master catalog for the top 8,000 parts before connecting any quoting agents.",
+       "tradeoff": "No live agent at the trade show, and quotes stop leaking margin.",
+       "budgetCost": 2600000,
+       "effects": [
+        {
+         "metric": "technicalResilience",
+         "delta": 10
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 7
+        },
+        {
+         "metric": "riskExposure",
+         "delta": -6
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -4
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": -2
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 2,
+         "label": "Clean part codes let later agents launch in half the time.",
+         "effects": [
+          {
+           "metric": "deliveryMomentum",
+           "delta": 7
+          },
+          {
+           "metric": "valueOutlook",
+           "delta": 6
+          },
+          {
+           "metric": "transformationDebt",
+           "delta": -5
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "groundwork": 1,
+        "controls": 1
+       },
+       "framework": "Data foundation before automation",
+       "coaching": "The trade show date was internal and nothing was lost by missing it. Cleaning the part codes prevented agents from quoting below cost.",
+       "action": "Audit error rates on raw spreadsheets before wiring an agent to them."
+      },
+      {
+       "title": "Launch quoting agents on top of the current sheets",
+       "summary": "Point agents directly at the 340 branch spreadsheets so sales can demo live quotes in six weeks.",
+       "tradeoff": "Fast visible progress, and conflicting prices flow straight to customers.",
+       "budgetCost": 4500000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 9
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": 4
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 9
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 8
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": -5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Branch managers override bad quotes by hand.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": -4
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": -4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "groundwork": -1,
+        "controls": -1
+       },
+       "framework": "Automating broken inputs",
+       "coaching": "An agent reading conflicting spreadsheets just makes bad quotes faster. The stage demo was not worth the margin loss.",
+       "action": "Check whether a demo date has a real external penalty before rushing."
+      },
+      {
+       "title": "Run a read-only pilot in one branch",
+       "summary": "Let agents draft quotes in the cleanest branch while clerks still approve every price.",
+       "tradeoff": "Low risk and low cost, and eleven branches keep using old sheets.",
+       "budgetCost": 1500000,
+       "effects": [
+        {
+         "metric": "workforceTrust",
+         "delta": 4
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": 3
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 2
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -1
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "The single branch improves, but data remains fragmented elsewhere.",
+         "effects": [
+          {
+           "metric": "technicalResilience",
+           "delta": 2
+          },
+          {
+           "metric": "transformationDebt",
+           "delta": 2
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "pilot"
+       ],
+       "marks": {
+        "evidence": 1
+       },
+       "framework": "Bounded pilot",
+       "coaching": "A single-branch pilot is safe, but it leaves the shared part-code problem unsolved across the other eleven branches.",
+       "action": "Use pilots to test workflow fit, not to avoid fixing shared master data."
+      }
+     ]
+    },
+    {
+     "title": "Inventory feed for a major buyer",
+     "decision": "Decide how to deliver automated stock updates for Bramwell's largest buyer.",
+     "tension": "Meeting a contract deadline versus rebuilding the warehouse data pipeline",
+     "stakeholder": "Chief Information Officer",
+     "briefing": "Warehouses track stock in 190 daily spreadsheets emailed to headquarters. A key buyer representing 14% of annual revenue now requires automated hourly stock feeds from a software agent.",
+     "deadline": "real",
+     "evidenceFavors": 2,
+     "evidence": [
+      {
+       "type": "financial",
+       "title": "Account exposure",
+       "summary": "The buyer accounts for $28 million in annual orders.",
+       "detail": "Their procurement portal already supports automated stock checks. Two competing distributors have passed their technical test."
+      },
+      {
+       "type": "brief",
+       "title": "The date",
+       "summary": "What the team has been told about timing.",
+       "detail": "The buyer's annual supplier cutoff is in 8 weeks. Any distributor without a live automated feed by that date is dropped from the preferred vendor list for 12 months, costing $11 million in immediate volume."
+      }
+     ],
+     "options": [
+      {
+       "title": "Rebuild the full warehouse data platform first",
+       "summary": "Retire all 190 spreadsheets and build a unified warehouse schema before turning on any external feed.",
+       "tradeoff": "Clean architecture for the long term, and the buyer cutoff passes.",
+       "budgetCost": 4400000,
+       "effects": [
+        {
+         "metric": "technicalResilience",
+         "delta": 10
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 6
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -9
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": -7
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -6
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 2,
+         "label": "The clean warehouse model simplifies internal reporting.",
+         "effects": [
+          {
+           "metric": "transformationDebt",
+           "delta": -5
+          },
+          {
+           "metric": "deliveryMomentum",
+           "delta": 4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "groundwork": 1,
+        "ownership": -1
+       },
+       "framework": "Architecture before revenue",
+       "coaching": "The buyer set an external cutoff with an $11 million penalty. Waiting for a full rebuild protected the architecture while losing the customer.",
+       "action": "Isolate the narrow slice of data needed to protect external revenue."
+      },
+      {
+       "title": "Stand up an automated feed for the buyer's 600 items now",
+       "summary": "Ingest only the buyer's 600 stocked parts into the cloud platform and attach a monitoring agent in six weeks.",
+       "tradeoff": "Saves the $11 million contract, and leaves temporary scripts to clean up later.",
+       "budgetCost": 2800000,
+       "effects": [
+        {
+         "metric": "valueOutlook",
+         "delta": 10
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": 9
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": 6
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 4
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 4
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "The buyer renews and expands its order volume.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": 6
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": 3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "ownership": 1,
+        "evidence": 1,
+        "groundwork": -1
+       },
+       "framework": "Time-boxed delivery for a real deadline",
+       "coaching": "The cutoff belonged to the buyer and carried a clear $11 million loss. Scoping to 600 parts met the date while keeping debt contained.",
+       "action": "Match the scope of a fast build to the exact items at risk."
+      },
+      {
+       "title": "Hire an outside integrator to bridge the spreadsheets",
+       "summary": "Pay a boutique firm to scrape the 190 spreadsheets and forward hourly files to the buyer.",
+       "tradeoff": "Low upfront spend, and Bramwell owns none of the code or data.",
+       "budgetCost": 1600000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 5
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": 4
+        },
+        {
+         "metric": "technicalResilience",
+         "delta": -4
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 6
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Spreadsheet format changes break the outside scraper.",
+         "effects": [
+          {
+           "metric": "riskExposure",
+           "delta": 5
+          },
+          {
+           "metric": "deliveryMomentum",
+           "delta": -3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "partner"
+       ],
+       "marks": {
+        "ownership": -1,
+        "groundwork": -1
+       },
+       "framework": "Outsourced bridge",
+       "coaching": "Scraping raw spreadsheets via a third party is fragile and builds no internal capability on the new cloud platform.",
+       "action": "Never outsource a brittle bridge when you can build a scoped cloud table."
+      }
+     ]
+    },
+    {
+     "title": "Where to put the first cloud data tables",
+     "decision": "Decide which business spreadsheets move into the new cloud data platform first.",
+     "tension": "Moving everything at once versus picking the highest-value workflows",
+     "stakeholder": "Chief Information Officer",
+     "briefing": "Bramwell's 4,200 spreadsheets cover everything from office supplies to high-margin pump assemblies. Only 11% of those files touch 80% of gross profit, and the small IT team has just 5 data engineers.",
+     "deadline": "none",
+     "evidenceFavors": 3,
+     "evidence": [
+      {
+       "type": "financial",
+       "title": "Profit concentration",
+       "summary": "460 spreadsheets control 80% of company gross margin.",
+       "detail": "The remaining 3,740 files are local trackers, shift logs, and one-off lists that rarely change."
+      },
+      {
+       "type": "operations",
+       "title": "Engineering capacity",
+       "summary": "The 5 engineers can migrate and test about 120 data feeds per quarter.",
+       "detail": "Attempting to migrate all 4,200 files at once would require either 3 years or 25 outside contractors."
+      }
+     ],
+     "options": [
+      {
+       "title": "Lift all 4,200 spreadsheets into the cloud in one push",
+       "summary": "Hire contractors to copy every active spreadsheet into the cloud platform and point agents at the full archive.",
+       "tradeoff": "Total coverage on paper, and 3,700 noisy files clog the platform.",
+       "budgetCost": 4600000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 7
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": 3
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 9
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 7
+        },
+        {
+         "metric": "technicalResilience",
+         "delta": -4
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Agents pull outdated numbers from unowned local trackers.",
+         "effects": [
+          {
+           "metric": "workforceTrust",
+           "delta": -5
+          },
+          {
+           "metric": "valueOutlook",
+           "delta": -3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "groundwork": -1,
+        "evidence": -1
+       },
+       "framework": "Lift-and-shift bloat",
+       "coaching": "Moving 3,740 low-value spreadsheets into a modern platform just creates a more expensive swamp.",
+       "action": "Rank data sources by profit impact before migrating them."
+      },
+      {
+       "title": "Design a company-wide data dictionary before migrating",
+       "summary": "Spend two quarters defining every field and owner across all departments before loading any tables.",
+       "tradeoff": "Strong governance, and zero business value for six months.",
+       "budgetCost": 3200000,
+       "effects": [
+        {
+         "metric": "governanceMaturity",
+         "delta": 9
+        },
+        {
+         "metric": "technicalResilience",
+         "delta": 6
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -7
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -4
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": -4
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 2,
+         "label": "Clear definitions reduce disputes when teams finally onboard.",
+         "effects": [
+          {
+           "metric": "transformationDebt",
+           "delta": -4
+          },
+          {
+           "metric": "deliveryMomentum",
+           "delta": 4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "controls": 1,
+        "groundwork": 1
+       },
+       "framework": "Upfront enterprise modeling",
+       "coaching": "Documenting every field in 4,200 spreadsheets before moving a single high-margin table stalls momentum without proving value.",
+       "action": "Define data standards only for the domains you are actively moving."
+      },
+      {
+       "title": "Migrate the top 460 profit-critical sheets in waves",
+       "summary": "Move the 11% of spreadsheets that drive 80% of margin into governed cloud tables and leave local trackers alone.",
+       "tradeoff": "Some teams wait, and the 5 engineers deliver clean data where it pays.",
+       "budgetCost": 1800000,
+       "effects": [
+        {
+         "metric": "valueOutlook",
+         "delta": 8
+        },
+        {
+         "metric": "technicalResilience",
+         "delta": 7
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": 5
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": -4
+        },
+        {
+         "metric": "riskExposure",
+         "delta": -3
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Early margin wins fund the next migration wave.",
+         "effects": [
+          {
+           "metric": "leadershipAlignment",
+           "delta": 5
+          },
+          {
+           "metric": "valueOutlook",
+           "delta": 4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "focus"
+       ],
+       "marks": {
+        "evidence": 1,
+        "groundwork": 1,
+        "ownership": 1
+       },
+       "framework": "Value-weighted migration",
+       "coaching": "Focusing the 5 engineers on the 460 files that drive 80% of gross profit delivers both clean architecture and fast returns.",
+       "action": "Match engineering capacity to the top 10% of workflows by financial impact."
+      }
+     ]
+    },
+    {
+     "title": "Retiring the shadow forecasting sheets",
+     "decision": "Decide how to handle 85 shadow spreadsheets used by regional planners to override system forecasts.",
+     "tension": "Replacing them quickly with an agent versus understanding why planners built them",
+     "stakeholder": "Chief Information Officer",
+     "briefing": "Planners ignore the legacy forecasting tool and maintain 85 private spreadsheets to order seasonal parts. Executives want an automated forecasting agent to replace those sheets before the quarterly review.",
+     "deadline": "movable",
+     "evidenceFavors": 2,
+     "evidence": [
+      {
+       "type": "people",
+       "title": "Planner interviews",
+       "summary": "72 of the 85 sheets contain local weather and supplier lead-time notes missing from core systems.",
+       "detail": "When planners were asked to rely only on the legacy tool last year, stockouts rose 22% during winter storms."
+      },
+      {
+       "type": "brief",
+       "title": "The date",
+       "summary": "What the team has been told about timing.",
+       "detail": "The CFO asked to show the new forecasting agent at the quarterly review in 4 weeks so the slide deck looks forward-looking. The board has not set a target date for forecasting."
+      }
+     ],
+     "options": [
+      {
+       "title": "Buy a turnkey forecasting agent from a vendor",
+       "summary": "Connect an off-the-shelf demand agent to the legacy system and turn off the shadow sheets.",
+       "tradeoff": "Fast rollout, and local supplier knowledge is lost.",
+       "budgetCost": 4500000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 6
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": -8
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 7
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 6
+        },
+        {
+         "metric": "technicalResilience",
+         "delta": -3
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Missed seasonal spikes force planners to build new shadow sheets.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": -5
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": -4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "partner"
+       ],
+       "marks": {
+        "staffTrust": -1,
+        "ownership": -1
+       },
+       "framework": "Black-box replacement",
+       "coaching": "Turning off shadow sheets without capturing the local lead-time data inside them just guarantees stockouts and new shadow sheets.",
+       "action": "Ask what missing data a shadow spreadsheet was invented to hold."
+      },
+      {
+       "title": "Capture planner signals in the cloud platform first",
+       "summary": "Spend eight weeks adding local weather and supplier lead-time fields to the cloud data model with planners before training the agent.",
+       "tradeoff": "Misses the quarterly slide deck, and the agent learns real conditions.",
+       "budgetCost": 1900000,
+       "effects": [
+        {
+         "metric": "technicalResilience",
+         "delta": 8
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": 8
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 5
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -3
+        },
+        {
+         "metric": "riskExposure",
+         "delta": -4
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 2,
+         "label": "Planners trust the agent and retire 70 of the 85 sheets voluntarily.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": 7
+          },
+          {
+           "metric": "transformationDebt",
+           "delta": -6
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "groundwork": 1,
+        "staffTrust": 1
+       },
+       "framework": "Encode domain knowledge first",
+       "coaching": "The quarterly review date was internal. Taking eight weeks to include real supplier lead times turned skeptics into co-builders.",
+       "action": "Treat shadow spreadsheets as requirements documents, not bad habits."
+      },
+      {
+       "title": "Launch the agent in four weeks on historical orders only",
+       "summary": "Train the agent on five years of legacy order history to hit the quarterly review, then tune it later.",
+       "tradeoff": "Hits the review date, and repeats the legacy tool's blind spots.",
+       "budgetCost": 3000000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 8
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": 3
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": -6
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 6
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Stockouts during a supplier delay erode confidence in AI.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": -4
+          },
+          {
+           "metric": "leadershipAlignment",
+           "delta": -4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "groundwork": -1,
+        "staffTrust": -1
+       },
+       "framework": "Demo-driven delivery",
+       "coaching": "Rushing for an internal slide deck meant shipping an agent blind to the exact delays that broke the old tool.",
+       "action": "Never trade data completeness for an internal presentation date."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Win over the floor",
+   "memory": {
+    "theme": "groundwork",
+    "strength": "Because you cleaned up the data first, the new cloud tables actually match what the branches see. My engineers aren't firefighting.",
+    "gap": "We pushed agents onto messy data early, and now my team spends half its week patching broken feeds."
+   },
+   "questions": [
+    {
+     "title": "Branch clerks refuse to use the order agent",
+     "decision": "Decide how to drive adoption among 140 veteran order clerks.",
+     "tension": "Mandating the new agent versus redesigning the rollout with branch leads",
+     "stakeholder": "VP of Operations",
+     "briefing": "The new order-entry agent is live in three regions, but 74% of clerks still copy orders into their old spreadsheets first. Average clerk tenure is 14 years, and rumors of layoffs are spreading.",
+     "deadline": "none",
+     "evidenceFavors": 3,
+     "evidence": [
+      {
+       "type": "people",
+       "title": "Branch listening sessions",
+       "summary": "68% of clerks think the agent is meant to replace them within a year.",
+       "detail": "In the one branch where the manager showed clerks how to handle complex custom orders instead of typing routine ones, agent usage hit 88%."
+      },
+      {
+       "type": "operations",
+       "title": "Error comparison",
+       "summary": "Clerks who use the agent with a human check cut order mistakes by 41%.",
+       "detail": "When forced to run without training, clerks bypassed the agent by entering dummy codes."
+      }
+     ],
+     "options": [
+      {
+       "title": "Pause the rollout for a six-month retraining academy",
+       "summary": "Halt all agent deployments while every clerk completes a formal data and AI curriculum.",
+       "tradeoff": "Builds deep skills, and stalls live value for half a year.",
+       "budgetCost": 4200000,
+       "effects": [
+        {
+         "metric": "workforceTrust",
+         "delta": 7
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 5
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -9
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -6
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": -4
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 2,
+         "label": "Trained clerks adopt later tools with fewer support tickets.",
+         "effects": [
+          {
+           "metric": "deliveryMomentum",
+           "delta": 5
+          },
+          {
+           "metric": "transformationDebt",
+           "delta": -3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "staffTrust": 1,
+        "groundwork": 1
+       },
+       "framework": "Classroom before practice",
+       "coaching": "A six-month pause is too heavy when one branch has already shown that on-the-job role clarity drives 88% adoption.",
+       "action": "Teach people inside their daily workflow instead of pausing operations."
+      },
+      {
+       "title": "Lock out the old spreadsheets next Monday",
+       "summary": "Remove write access to legacy order sheets so every clerk must use the agent immediately.",
+       "tradeoff": "Cheap and fast compliance, and triggers severe pushback and workarounds.",
+       "budgetCost": 1400000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 6
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": -14
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 6
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Twelve senior clerks quit and dummy codes corrupt order logs.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": -5
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": -5
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "staffTrust": -1,
+        "ownership": -1
+       },
+       "framework": "Forced cutover",
+       "coaching": "Forcing veterans off familiar tools while layoff rumors circulate drives quiet sabotage and turnover.",
+       "action": "Address job-security fears directly before turning off old tools."
+      },
+      {
+       "title": "Pair clerks with branch champions and guarantee no layoffs",
+       "summary": "Commit to shifting clerks from typing routine orders to managing custom accounts, coached by the high-adoption branch.",
+       "tradeoff": "Takes one quarter to reach all regions, and wins durable adoption.",
+       "budgetCost": 2400000,
+       "effects": [
+        {
+         "metric": "workforceTrust",
+         "delta": 13
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": 6
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": 4
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": 4
+        },
+        {
+         "metric": "riskExposure",
+         "delta": -3
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Agent usage crosses 85% and custom-order revenue grows.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": 5
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": 4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "focus"
+       ],
+       "marks": {
+        "staffTrust": 1,
+        "ownership": 1,
+        "evidence": 1
+       },
+       "framework": "Peer-led adoption",
+       "coaching": "The evidence showed clerks adopt the agent when they know their new role. Scaling the working branch's model fixes the real barrier.",
+       "action": "Copy what works in your highest-adoption team and state job impact plainly."
+      }
+     ]
+    },
+    {
+     "title": "Peak-season warehouse dispatch",
+     "decision": "Decide how to handle a 35% surge in summer agricultural parts orders.",
+     "tension": "Deploying a dispatch agent now versus training supervisors first",
+     "stakeholder": "VP of Operations",
+     "briefing": "Bramwell's dispatchers assign 1,800 truck loads a week using wall boards and spreadsheets. Summer harvest demand starts soon, and three senior dispatchers just retired.",
+     "deadline": "real",
+     "evidenceFavors": 1,
+     "evidence": [
+      {
+       "type": "operations",
+       "title": "Staffing gap",
+       "summary": "Remaining dispatchers are already at 112% overtime capacity.",
+       "detail": "A test of the dispatch agent on last month's loads cut routing time by 52% with supervisor sign-off."
+      },
+      {
+       "type": "brief",
+       "title": "The date",
+       "summary": "What the team has been told about timing.",
+       "detail": "Regional farm cooperatives lock in summer harvest supply in 5 weeks. Late deliveries during the 6-week harvest window trigger $4.2 million in contractual late penalties."
+      }
+     ],
+     "options": [
+      {
+       "title": "Deploy the dispatch agent with supervisor sign-off now",
+       "summary": "Roll out the tested routing agent across all depots in four weeks, keeping supervisors as final approvers.",
+       "tradeoff": "Prevents harvest penalties, and creates minor routing quirks to tune on the fly.",
+       "budgetCost": 2900000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 10
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": 9
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": 7
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 4
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 3
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "On-time harvest delivery hits 98% and overtime drops.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": 5
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": 4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "ownership": 1,
+        "staffTrust": 1,
+        "controls": -1
+       },
+       "framework": "Human-in-the-loop fast rollout",
+       "coaching": "Harvest timing is fixed by nature and contract penalties. Deploying a tested agent with supervisor sign-off relieved burned-out staff in time.",
+       "action": "Use human sign-off to move fast safely when an external peak is fixed."
+      },
+      {
+       "title": "Outsource summer dispatch to a logistics broker",
+       "summary": "Pay an external freight broker to manage peak routing while Bramwell's team stays on wall boards.",
+       "tradeoff": "Covers the peak, and costs a fortune without building internal skill.",
+       "budgetCost": 4800000,
+       "effects": [
+        {
+         "metric": "riskExposure",
+         "delta": -4
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": 4
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -6
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": -4
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "The broker leaves after harvest and the same gap returns next year.",
+         "effects": [
+          {
+           "metric": "technicalResilience",
+           "delta": -3
+          },
+          {
+           "metric": "valueOutlook",
+           "delta": -3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "partner"
+       ],
+       "marks": {
+        "ownership": -1
+       },
+       "framework": "Temporary outsourcing",
+       "coaching": "Paying a broker $4.8 million avoids the immediate crisis but leaves Bramwell no closer to running its own modern dispatch.",
+       "action": "Check whether a vendor solves the root bottleneck or just rents relief."
+      },
+      {
+       "title": "Wait until fall to build a full supervisor training program",
+       "summary": "Keep manual wall boards through summer and launch the agent after harvest with formal training.",
+       "tradeoff": "Low upfront spend, and burned-out dispatchers miss harvest windows.",
+       "budgetCost": 1700000,
+       "effects": [
+        {
+         "metric": "governanceMaturity",
+         "delta": 5
+        },
+        {
+         "metric": "technicalResilience",
+         "delta": 3
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -8
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": -9
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -6
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 2,
+         "label": "Fall rollout is tidy, but two major co-ops switched suppliers.",
+         "effects": [
+          {
+           "metric": "leadershipAlignment",
+           "delta": -5
+          },
+          {
+           "metric": "deliveryMomentum",
+           "delta": 3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "groundwork": 1,
+        "staffTrust": -1
+       },
+       "framework": "Delayed readiness",
+       "coaching": "Waiting past a fixed harvest deadline cost $4.2 million in penalties and pushed remaining dispatchers past exhaustion.",
+       "action": "Measure the human and financial cost of waiting through a fixed peak."
+      }
+     ]
+    },
+    {
+     "title": "Sales reps distrust the quote assistant",
+     "decision": "Decide how to respond when field sales reps ignore the new quoting agent.",
+     "tension": "Tying commissions to agent use versus fixing the agent's pricing logic with reps",
+     "stakeholder": "VP of Operations",
+     "briefing": "Bramwell's 65 field sales reps still call branch desks to build quotes in spreadsheets. Only 18% have opened the new quoting agent twice, and the sales director wants it mandatory by month-end.",
+     "deadline": "movable",
+     "evidenceFavors": 3,
+     "evidence": [
+      {
+       "type": "people",
+       "title": "Field rep feedback",
+       "summary": "Reps say the agent cannot handle bundled kits or volume rebates.",
+       "detail": "Bundled kits make up 44% of field quotes. Without kit logic, reps have to redo every quote by hand anyway."
+      },
+      {
+       "type": "brief",
+       "title": "The date",
+       "summary": "What the team has been told about timing.",
+       "detail": "The sales director wants 100% usage by the end of the month so he can report a clean adoption number at the leadership retreat. No customer or pay cycle depends on that date."
+      }
+     ],
+     "options": [
+      {
+       "title": "Tie sales commissions to agent usage this month",
+       "summary": "Require every quote to pass through the agent before month-end or reps forfeit 20% of commission.",
+       "tradeoff": "Instant usage numbers, and reps resent a broken tool.",
+       "budgetCost": 4300000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 6
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": -13
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 6
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 6
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Top reps leave for competitors and kit quotes slow down.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": -6
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": -5
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "staffTrust": -1,
+        "evidence": -1
+       },
+       "framework": "Compliance by penalty",
+       "coaching": "Forcing reps to use a tool that cannot quote 44% of their deals just to hit a retreat slide destroys trust and sales.",
+       "action": "Fix product gaps before using pay incentives to force adoption."
+      },
+      {
+       "title": "Make the agent optional for another two quarters",
+       "summary": "Let reps use whichever method they prefer while IT collects passive logs.",
+       "tradeoff": "Cheap and peaceful, and nothing fixes the missing kit logic.",
+       "budgetCost": 1300000,
+       "effects": [
+        {
+         "metric": "workforceTrust",
+         "delta": 3
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -4
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -2
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 3
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Usage stays stuck at 18% and the tool becomes shelfware.",
+         "effects": [
+          {
+           "metric": "leadershipAlignment",
+           "delta": -4
+          },
+          {
+           "metric": "valueOutlook",
+           "delta": -3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "pilot"
+       ],
+       "marks": {
+        "ownership": -1
+       },
+       "framework": "Passive drift",
+       "coaching": "Leaving a broken tool optional avoids conflict today, but guarantees it will be abandoned.",
+       "action": "Never leave a tool optional without a plan to fix why people avoid it."
+      },
+      {
+       "title": "Co-design bundled kit logic with five top reps first",
+       "summary": "Push back the mandate by six weeks, build kit and rebate rules with reps, and relaunch.",
+       "tradeoff": "Misses the retreat slide, and solves the 44% quote gap.",
+       "budgetCost": 2500000,
+       "effects": [
+        {
+         "metric": "workforceTrust",
+         "delta": 11
+        },
+        {
+         "metric": "technicalResilience",
+         "delta": 7
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": 6
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -2
+        },
+        {
+         "metric": "riskExposure",
+         "delta": -4
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Reps adopt the updated agent and quote speed doubles.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": 6
+          },
+          {
+           "metric": "deliveryMomentum",
+           "delta": 5
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "staffTrust": 1,
+        "groundwork": 1,
+        "evidence": 1
+       },
+       "framework": "Co-design with users",
+       "coaching": "The retreat date was movable. Building the missing kit logic with respected reps turned a resisted tool into a real helper.",
+       "action": "Ask why users bypass a tool; usually a core workflow is missing."
+      }
+     ]
+    },
+    {
+     "title": "Who owns the new automated workflows",
+     "decision": "Decide who is accountable when an automated agent and a branch clerk disagree.",
+     "tension": "Centralizing control in IT versus giving branch managers local ownership",
+     "stakeholder": "VP of Operations",
+     "briefing": "Three branches have live inventory agents, and 90 disputes a week arise when an agent's reorder quantity differs from a clerk's spreadsheet. Nobody knows who has final say.",
+     "deadline": "none",
+     "evidenceFavors": 1,
+     "evidence": [
+      {
+       "type": "operations",
+       "title": "Dispute log",
+       "summary": "IT takes 4 days to answer a branch ticket, while clerks need an answer in 2 hours.",
+       "detail": "In 62% of disputes, the clerk had local knowledge of a customer project; in 38%, the agent caught a duplicate order."
+      },
+      {
+       "type": "people",
+       "title": "Manager readiness",
+       "summary": "9 of 12 branch managers volunteered to review weekly agent exceptions.",
+       "detail": "Managers say they will back the agents if they can override obvious errors and see why the agent made its call."
+      }
+     ],
+     "options": [
+      {
+       "title": "Give branch managers override rights with a weekly review",
+       "summary": "Let managers override agent orders up to $25,000 if they log a one-line reason that IT reviews every Friday.",
+       "tradeoff": "Fast local decisions, and requires weekly discipline from managers.",
+       "budgetCost": 1600000,
+       "effects": [
+        {
+         "metric": "workforceTrust",
+         "delta": 10
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 7
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": 6
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": 5
+        },
+        {
+         "metric": "riskExposure",
+         "delta": -3
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Logged override reasons improve agent accuracy by 30%.",
+         "effects": [
+          {
+           "metric": "technicalResilience",
+           "delta": 5
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": 4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "pilot"
+       ],
+       "marks": {
+        "ownership": 1,
+        "staffTrust": 1,
+        "controls": 1
+       },
+       "framework": "Bounded local autonomy",
+       "coaching": "Fast 2-hour decisions belong in the branch, while logged reasons give IT the feedback needed to make the agent smarter.",
+       "action": "Pair local override authority with a simple log that feeds back to engineers."
+      },
+      {
+       "title": "Let the agent execute all reorders automatically",
+       "summary": "Remove manual overrides so the agent's math runs unimpeded across all branches.",
+       "tradeoff": "Fastest throughput, and ignores local customer projects.",
+       "budgetCost": 4500000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 9
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": -11
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 8
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Unfilled local project orders upset key regional accounts.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": -5
+          },
+          {
+           "metric": "leadershipAlignment",
+           "delta": -4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "staffTrust": -1,
+        "controls": -1
+       },
+       "framework": "Unchecked automation",
+       "coaching": "When clerks are right 62% of the time on local projects, removing human judgment hurts both customers and morale.",
+       "action": "Never remove human overrides while local context lives outside the database."
+      },
+      {
+       "title": "Route every dispute to a central IT approval desk",
+       "summary": "Build a central committee in headquarters to review every agent-clerk disagreement before orders ship.",
+       "tradeoff": "Tight central control, and 4-day queues stall shipments.",
+       "budgetCost": 3100000,
+       "effects": [
+        {
+         "metric": "governanceMaturity",
+         "delta": 8
+        },
+        {
+         "metric": "riskExposure",
+         "delta": -4
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -9
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": -5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 2,
+         "label": "Central rules are consistent, but branches complain of slowness.",
+         "effects": [
+          {
+           "metric": "deliveryMomentum",
+           "delta": 3
+          },
+          {
+           "metric": "valueOutlook",
+           "delta": -3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "controls": 1,
+        "ownership": -1
+       },
+       "framework": "Centralized bottleneck",
+       "coaching": "A 4-day central queue cannot serve a 2-hour warehouse decision. Governance must match the speed of operations.",
+       "action": "Place decision rights as close to the work as risk limits allow."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Put guardrails on the agents",
+   "memory": {
+    "theme": "staffTrust",
+    "strength": "Branch staff tell me they feel heard, not replaced. They're flagging agent errors to us instead of hiding them.",
+    "gap": "Turnover in the branches is up, and clerks are back to keeping secret spreadsheets on their desktops."
+   },
+   "questions": [
+    {
+     "title": "An agent exposed customer pricing",
+     "decision": "Decide how to respond after a quoting agent sent one buyer's confidential discount tier to a competitor.",
+     "tension": "Containing the breach fast versus rebuilding all agent permissions",
+     "stakeholder": "Chief Risk Officer",
+     "briefing": "A newly launched quoting agent pulled a rival's custom discount table from the shared cloud folder and emailed it to another buyer. Both buyers are large industrial accounts.",
+     "deadline": "real",
+     "evidenceFavors": 3,
+     "evidence": [
+      {
+       "type": "risk",
+       "title": "Access audit",
+       "summary": "The agent used a single shared service account that could read all 120 customer price files.",
+       "detail": "Only the quoting agent uses that shared account. Restricting it to customer-specific folders takes 10 days."
+      },
+      {
+       "type": "brief",
+       "title": "The date",
+       "summary": "What the team has been told about timing.",
+       "detail": "Both buyers' legal teams invoked their 14-day confidentiality cure clause. If Bramwell cannot prove the data leak is sealed within 14 days, both contracts terminate automatically, costing $19 million."
+      }
+     ],
+     "options": [
+      {
+       "title": "Hire an external audit firm to monitor all emails",
+       "summary": "Keep the agent running and pay outside reviewers to inspect every outbound quote.",
+       "tradeoff": "Cheap short-term cover, and does not seal the shared account.",
+       "budgetCost": 1800000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 4
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 5
+        },
+        {
+         "metric": "technicalResilience",
+         "delta": -4
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 6
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Buyers reject manual monitoring as proof of a technical fix.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": -7
+          },
+          {
+           "metric": "leadershipAlignment",
+           "delta": -5
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "partner"
+       ],
+       "marks": {
+        "controls": -1,
+        "ownership": -1
+       },
+       "framework": "Human band-aid on a security flaw",
+       "coaching": "External reviewers do not close an open service account. Buyers need proof that the technical permission flaw is gone.",
+       "action": "Fix access controls in code rather than paying people to watch leaks."
+      },
+      {
+       "title": "Shut down all agents for a 90-day security redesign",
+       "summary": "Take every agent offline and redesign enterprise identity and data permissions from scratch.",
+       "tradeoff": "Thorough long-term security, and misses the 14-day legal cure window.",
+       "budgetCost": 4400000,
+       "effects": [
+        {
+         "metric": "governanceMaturity",
+         "delta": 9
+        },
+        {
+         "metric": "riskExposure",
+         "delta": -8
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -10
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -10
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": -6
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 2,
+         "label": "New identity controls are solid, but the two accounts are gone.",
+         "effects": [
+          {
+           "metric": "technicalResilience",
+           "delta": 5
+          },
+          {
+           "metric": "transformationDebt",
+           "delta": -4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "controls": 1,
+        "groundwork": 1,
+        "ownership": -1
+       },
+       "framework": "Over-scoped freeze",
+       "coaching": "A 90-day freeze missed a 14-day contractual cure window when the flaw was isolated to one shared account.",
+       "action": "Match incident response speed to contractual cure windows."
+      },
+      {
+       "title": "Lock the quoting agent to per-customer folders in 10 days",
+       "summary": "Pause only the quoting agent, split its access by customer ID, verify with logs, and reopen before day 14.",
+       "tradeoff": "Meets the legal deadline and keeps other agents running, with broader identity cleanup deferred.",
+       "budgetCost": 2700000,
+       "effects": [
+        {
+         "metric": "riskExposure",
+         "delta": -9
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 7
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": 6
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": 5
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 3
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Both buyers accept the proof and keep their contracts.",
+         "effects": [
+          {
+           "metric": "leadershipAlignment",
+           "delta": 5
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": 4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "controls": 1,
+        "ownership": 1,
+        "groundwork": -1
+       },
+       "framework": "Targeted containment",
+       "coaching": "The 14-day legal cure clause was real and carried a $19 million loss. Isolating the one broken account solved it in 10 days.",
+       "action": "Isolate and seal the exact flaw first when a legal clock is ticking."
+      }
+     ]
+    },
+    {
+     "title": "Autonomous reorders without spend caps",
+     "decision": "Decide how to govern an inventory agent that placed $420,000 in duplicate valve orders.",
+     "tension": "Adding hard approval limits now versus letting the agent learn from the error",
+     "stakeholder": "Chief Risk Officer",
+     "briefing": "Over a holiday weekend, the reordering agent misread a supplier backlog code and ordered 1,200 extra industrial valves. The supplier agreed to cancel half, leaving $210,000 in excess stock.",
+     "deadline": "movable",
+     "evidenceFavors": 1,
+     "evidence": [
+      {
+       "type": "risk",
+       "title": "Control review",
+       "summary": "None of the four active purchasing agents have a dollar cap or anomaly stop.",
+       "detail": "Adding automated spend caps and a human sign-off above $15,000 takes 5 weeks across all four agents."
+      },
+      {
+       "type": "brief",
+       "title": "The date",
+       "summary": "What the team has been told about timing.",
+       "detail": "The supply chain VP wants the agent back on full autopilot in 7 days so his team can hit an internal automation target for the month. Warehouse stock is already full for 6 weeks."
+      }
+     ],
+     "options": [
+      {
+       "title": "Pause autopilot and install spend caps on all four agents",
+       "summary": "Require human sign-off on orders over $15,000 and add duplicate-order stops before resuming.",
+       "tradeoff": "Misses the monthly automation target, and prevents million-dollar mistakes.",
+       "budgetCost": 2200000,
+       "effects": [
+        {
+         "metric": "riskExposure",
+         "delta": -11
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 10
+        },
+        {
+         "metric": "technicalResilience",
+         "delta": 6
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": 5
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -3
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Spend caps catch two supplier glitches before cash leaves the door.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": 5
+          },
+          {
+           "metric": "transformationDebt",
+           "delta": -5
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "controls": 1,
+        "groundwork": 1,
+        "staffTrust": 1
+       },
+       "framework": "Hard guardrails on autonomous spend",
+       "coaching": "Stock was full for 6 weeks and the 7-day target was internal. Installing hard spend caps across all four agents was essential.",
+       "action": "Never let an agent spend money without a hard dollar cap and anomaly stop."
+      },
+      {
+       "title": "Turn off automated purchasing permanently",
+       "summary": "Cancel the purchasing agent program and move all reordering back to manual buyers.",
+       "tradeoff": "Cheap and safe today, and gives up the entire purchasing business case.",
+       "budgetCost": 1200000,
+       "effects": [
+        {
+         "metric": "riskExposure",
+         "delta": -6
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -7
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -7
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": -5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Buyers fall back into manual spreadsheet backlogs.",
+         "effects": [
+          {
+           "metric": "transformationDebt",
+           "delta": 5
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": -3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "prune"
+       ],
+       "marks": {
+        "ownership": -1,
+        "controls": 1
+       },
+       "framework": "Premature retreat",
+       "coaching": "Canceling the program over a fixable control gap throws away real efficiency instead of adding basic spend limits.",
+       "action": "Add guardrails before abandoning a high-value workflow."
+      },
+      {
+       "title": "Patch the backlog code and resume autopilot in seven days",
+       "summary": "Fix the single supplier code bug and turn autopilot back on to hit the monthly target.",
+       "tradeoff": "Keeps momentum high, and leaves all four agents uncapped.",
+       "budgetCost": 4600000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 8
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 10
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": -7
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 6
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": -5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Another uncapped agent over-orders $380,000 of gaskets.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": -6
+          },
+          {
+           "metric": "riskExposure",
+           "delta": 6
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "controls": -1,
+        "groundwork": -1
+       },
+       "framework": "Symptom patching",
+       "coaching": "Fixing one bug while leaving four purchasing agents without spend caps guaranteed a repeat incident.",
+       "action": "Treat a single financial error as a signal to cap every similar agent."
+      }
+     ]
+    },
+    {
+     "title": "Shadow agents built by eager managers",
+     "decision": "Decide how to handle 19 unauthorized agents built by branch staff using personal credit cards.",
+     "tension": "Shutting them down versus bringing the useful ones under governance",
+     "stakeholder": "Chief Risk Officer",
+     "briefing": "An IT scan found 19 unapproved software agents connected to Bramwell's email and spreadsheets. Four save real time on freight claims; 15 are broken experiments leaking customer lists.",
+     "deadline": "none",
+     "evidenceFavors": 2,
+     "evidence": [
+      {
+       "type": "risk",
+       "title": "Data exposure scan",
+       "summary": "15 of the 19 tools send raw customer invoices to outside public servers.",
+       "detail": "The other 4 freight-claim tools were built by two operations leads who asked IT for help six months ago and never got a reply."
+      },
+      {
+       "type": "financial",
+       "title": "Value check",
+       "summary": "The 4 freight-claim tools recovered $640,000 in carrier overcharges this year.",
+       "detail": "The remaining 15 tools have fewer than 3 active users each."
+      }
+     ],
+     "options": [
+      {
+       "title": "Build an internal app store before touching the 19 tools",
+       "summary": "Spend two quarters building a formal self-service agent portal, then ask branches to migrate.",
+       "tradeoff": "Good long-term platform, and 15 tools keep leaking invoices for six months.",
+       "budgetCost": 4500000,
+       "effects": [
+        {
+         "metric": "technicalResilience",
+         "delta": 8
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 5
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 8
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 2,
+         "label": "The portal launches, but a leaked invoice already caused an audit finding.",
+         "effects": [
+          {
+           "metric": "riskExposure",
+           "delta": 4
+          },
+          {
+           "metric": "transformationDebt",
+           "delta": -4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "groundwork": 1,
+        "controls": -1
+       },
+       "framework": "Slow platform over immediate risk",
+       "coaching": "Building a portal while 15 unused tools leak customer invoices leaves an active risk open for half a year.",
+       "action": "Close active data leaks before building self-service platforms."
+      },
+      {
+       "title": "Shut down the 15 risky tools and bring the 4 winners inside",
+       "summary": "Block the 15 leaking tools immediately, move the 4 freight-claim tools onto the secure cloud platform, and credit their builders.",
+       "tradeoff": "Fast, cheap risk reduction, and rewards useful local initiative.",
+       "budgetCost": 1500000,
+       "effects": [
+        {
+         "metric": "riskExposure",
+         "delta": -10
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 8
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": 7
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": 5
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": -4
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Branches bring new ideas to IT instead of hiding them.",
+         "effects": [
+          {
+           "metric": "deliveryMomentum",
+           "delta": 4
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": 3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "prune"
+       ],
+       "marks": {
+        "controls": 1,
+        "staffTrust": 1,
+        "evidence": 1
+       },
+       "framework": "Prune risk, adopt value",
+       "coaching": "Separating the 15 leaking experiments from the 4 tools recovering $640,000 protects data without punishing initiative.",
+       "action": "Audit shadow tools for value and risk separately instead of issuing a blanket ban."
+      },
+      {
+       "title": "Approve all 19 tools under a blanket waiver",
+       "summary": "Let branches keep running everything they built to encourage grassroots AI speed.",
+       "tradeoff": "High short-term energy, and leaves 15 invoice leaks wide open.",
+       "budgetCost": 3100000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 7
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": 4
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 12
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": -9
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 7
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "A public data leak forces an expensive emergency cleanup.",
+         "effects": [
+          {
+           "metric": "leadershipAlignment",
+           "delta": -6
+          },
+          {
+           "metric": "riskExposure",
+           "delta": 5
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "controls": -1,
+        "ownership": -1
+       },
+       "framework": "Unchecked grassroots",
+       "coaching": "Waiving security on 15 barely used tools that leak customer invoices is reckless, not innovative.",
+       "action": "Never trade basic data protection for grassroots enthusiasm."
+      }
+     ]
+    },
+    {
+     "title": "Safety certification for aerospace parts",
+     "decision": "Decide how to handle automated quality certificates for Bramwell's aerospace division.",
+     "tension": "Shipping an agent-assisted check now versus waiting for a full compliance suite",
+     "stakeholder": "Chief Risk Officer",
+     "briefing": "Bramwell's aerospace division ships 900 certified fastener lots a month. Clerks currently type material certificates into spreadsheets, and a recent audit found a 6% typo rate.",
+     "deadline": "real",
+     "evidenceFavors": 1,
+     "evidence": [
+      {
+       "type": "risk",
+       "title": "Audit finding",
+       "summary": "An automated extraction agent with a two-person sign-off cut typos to 0.2% in trials.",
+       "detail": "The trial covered 300 lots and passed inspection by the aerospace quality lead."
+      },
+      {
+       "type": "brief",
+       "title": "The date",
+       "summary": "What the team has been told about timing.",
+       "detail": "The industry accreditation board re-audits Bramwell in 6 weeks. If the typo rate is still above 1%, Bramwell loses its aerospace supplier stamp for 18 months, costing $14 million."
+      }
+     ],
+     "options": [
+      {
+       "title": "Launch the tested extraction agent with dual sign-off now",
+       "summary": "Deploy the trial agent across aerospace lots in four weeks, keeping two quality inspectors signing every certificate.",
+       "tradeoff": "Passes the 6-week audit at low cost, with manual sign-off remaining until later.",
+       "budgetCost": 1900000,
+       "effects": [
+        {
+         "metric": "riskExposure",
+         "delta": -10
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": 8
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": 7
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 6
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 2
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Bramwell passes re-accreditation with zero findings.",
+         "effects": [
+          {
+           "metric": "leadershipAlignment",
+           "delta": 6
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": 4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "controls": 1,
+        "evidence": 1,
+        "ownership": 1
+       },
+       "framework": "Verified rapid control",
+       "coaching": "The 6-week accreditation audit was external and worth $14 million. Deploying a tested agent with dual sign-off beat the 1% threshold in time.",
+       "action": "Pair a tested agent with human sign-off to hit strict external audit dates."
+      },
+      {
+       "title": "Wait for the enterprise compliance platform in five months",
+       "summary": "Keep manual spreadsheet certificates until the company-wide compliance suite is built.",
+       "tradeoff": "Unified platform later, and fails the 6-week aerospace audit.",
+       "budgetCost": 3300000,
+       "effects": [
+        {
+         "metric": "technicalResilience",
+         "delta": 7
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 4
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -11
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 7
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -6
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 2,
+         "label": "The suite launches, but aerospace certification is suspended.",
+         "effects": [
+          {
+           "metric": "leadershipAlignment",
+           "delta": -6
+          },
+          {
+           "metric": "transformationDebt",
+           "delta": -3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "groundwork": 1,
+        "ownership": -1
+       },
+       "framework": "Waiting past an audit clock",
+       "coaching": "Waiting five months when an accreditation board arrives in six weeks guarantees losing the $14 million division.",
+       "action": "Never let an enterprise platform schedule override a division's license to operate."
+      },
+      {
+       "title": "Hire a third-party inspection agency to type certificates",
+       "summary": "Pay an outside quality firm to manually verify and type all 900 monthly certificates.",
+       "tradeoff": "Expensive recurring fee, and builds no automation.",
+       "budgetCost": 4900000,
+       "effects": [
+        {
+         "metric": "riskExposure",
+         "delta": -6
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -4
+        },
+        {
+         "metric": "technicalResilience",
+         "delta": -3
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "The agency passes the audit, but fees eat aerospace margins.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": -4
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": -3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "partner"
+       ],
+       "marks": {
+        "controls": 1,
+        "ownership": -1
+       },
+       "framework": "High-cost outsourcing",
+       "coaching": "Paying $4.9 million for manual outside typing when an internal agent already hit 0.2% typos wastes capital.",
+       "action": "Check internal trial results before paying an outside firm to do manual work."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Connect the old core",
+   "memory": {
+    "theme": "controls",
+    "strength": "Your guardrails held under pressure. When auditors asked how our agents are bounded, we handed them clean logs.",
+    "gap": "We are still cleaning up after uncapped agents. The board is nervous about letting them touch the core order system."
+   },
+   "questions": [
+    {
+     "title": "Wiring agents to the 20-year-old order system",
+     "decision": "Decide how to connect the new cloud agents to Bramwell's 20-year-old core order system.",
+     "tension": "Screen-scraping the old system now versus building a proper data bridge",
+     "stakeholder": "Chief Technology Officer",
+     "briefing": "The 20-year-old order system runs on green-screen terminals with no modern data interfaces. Agents can read cloud data, but they cannot post finished orders back into the core system without a bridge.",
+     "deadline": "movable",
+     "evidenceFavors": 2,
+     "evidence": [
+      {
+       "type": "operations",
+       "title": "System stability test",
+       "summary": "Screen-scraping bots crashed the old order system twice during a 200-order stress test.",
+       "detail": "A clean nightly-plus-queue data bridge takes 10 weeks to build and never overloads the legacy database."
+      },
+      {
+       "type": "brief",
+       "title": "The date",
+       "summary": "What the team has been told about timing.",
+       "detail": "The transformation office put a 4-week go-live date on the annual poster to keep the roadmap tidy. No customer or supplier contract is tied to that date."
+      }
+     ],
+     "options": [
+      {
+       "title": "Use screen-scraping bots to hit the 4-week date",
+       "summary": "Deploy desktop bots that type agent orders directly into the green-screen terminals.",
+       "tradeoff": "Cheap and fast, and risks crashing the core order system.",
+       "budgetCost": 1600000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 8
+        },
+        {
+         "metric": "technicalResilience",
+         "delta": -9
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 9
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 10
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Bots freeze the order system during peak morning hours.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": -6
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": -5
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "groundwork": -1,
+        "controls": -1
+       },
+       "framework": "Brittle screen-scraping",
+       "coaching": "The 4-week date was just a poster milestone. Screen-scraping a fragile 20-year-old system that already crashed in testing puts daily shipments at risk.",
+       "action": "Never put screen-scraping bots on a core system that fails load tests."
+      },
+      {
+       "title": "Build a queued data bridge over ten weeks",
+       "summary": "Create a rate-limited queue that safely passes agent orders from the cloud platform into the legacy system.",
+       "tradeoff": "Misses the poster date, and keeps the core system stable.",
+       "budgetCost": 2800000,
+       "effects": [
+        {
+         "metric": "technicalResilience",
+         "delta": 12
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 6
+        },
+        {
+         "metric": "riskExposure",
+         "delta": -6
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": -7
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -3
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Orders flow reliably and every future agent reuses the same bridge.",
+         "effects": [
+          {
+           "metric": "deliveryMomentum",
+           "delta": 7
+          },
+          {
+           "metric": "valueOutlook",
+           "delta": 6
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "groundwork": 1,
+        "controls": 1
+       },
+       "framework": "Decoupled integration",
+       "coaching": "With no external penalty on the 4-week date, spending ten weeks on a queued bridge protects the core system and speeds up every future agent.",
+       "action": "Protect legacy cores with rate-limited queues rather than direct bot typing."
+      },
+      {
+       "title": "Hire a global consultancy to replace the entire order system",
+       "summary": "Start a multi-year full replacement of the legacy order system alongside the agent rollout.",
+       "tradeoff": "Modern end state, and drains budget and focus for years.",
+       "budgetCost": 4700000,
+       "effects": [
+        {
+         "metric": "technicalResilience",
+         "delta": 6
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -8
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -5
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": -4
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 4
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 2,
+         "label": "The replacement project runs over schedule and stalls agent work.",
+         "effects": [
+          {
+           "metric": "deliveryMomentum",
+           "delta": -4
+          },
+          {
+           "metric": "valueOutlook",
+           "delta": -4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "partner"
+       ],
+       "marks": {
+        "ownership": -1,
+        "groundwork": 1
+       },
+       "framework": "Big-bang core replacement",
+       "coaching": "Replacing a 20-year-old order system in the middle of an AI rollout drains capital and stalls value when a queued bridge solves the immediate need.",
+       "action": "Wrap legacy cores with clean bridges before attempting a full replacement."
+      }
+     ]
+    },
+    {
+     "title": "Supporting the aging database team",
+     "decision": "Decide how to maintain the legacy database while building the new cloud platform.",
+     "tension": "Stretching two retiring engineers versus bringing in a specialized legacy partner",
+     "stakeholder": "Chief Technology Officer",
+     "briefing": "Only two engineers—both aged 63—know how to keep the 20-year-old order database running. Both want to retire within 12 months, and cloud engineers refuse to learn the old code.",
+     "deadline": "none",
+     "evidenceFavors": 3,
+     "evidence": [
+      {
+       "type": "people",
+       "title": "Knowledge risk",
+       "summary": "Zero written runbooks exist for 14 nightly batch jobs that feed the cloud platform.",
+       "detail": "A specialized legacy-support firm can shadow the two engineers for 4 months, document the 14 jobs, and run them for 2 years while Bramwell migrates."
+      },
+      {
+       "type": "operations",
+       "title": "Internal hiring check",
+       "summary": "Bramwell's job postings for legacy database engineers received zero qualified applicants in 5 months.",
+       "detail": "Training junior cloud engineers on the 20-year-old language takes at least 14 months."
+      }
+     ],
+     "options": [
+      {
+       "title": "Ask the two engineers to train cloud staff in their spare time",
+       "summary": "Keep everything in-house and have the two veterans document the system between tickets.",
+       "tradeoff": "Cheapest option, and neither veteran has spare time.",
+       "budgetCost": 1500000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 3
+        },
+        {
+         "metric": "technicalResilience",
+         "delta": -6
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 8
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": -4
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "One veteran retires early and a nightly job fails for two days.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": -6
+          },
+          {
+           "metric": "technicalResilience",
+           "delta": -5
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "groundwork": -1,
+        "staffTrust": -1
+       },
+       "framework": "Wishful knowledge transfer",
+       "coaching": "Overloaded veterans cannot document 14 undocumented batch jobs in their spare time.",
+       "action": "Fund dedicated time or outside help when key legacy knowledge is retiring."
+      },
+      {
+       "title": "Rewrite all 14 nightly jobs in the cloud platform immediately",
+       "summary": "Pull the entire cloud team off agent work for six months to rewrite the legacy batch jobs.",
+       "tradeoff": "Eliminates old code, and freezes all business-facing AI delivery.",
+       "budgetCost": 4500000,
+       "effects": [
+        {
+         "metric": "technicalResilience",
+         "delta": 9
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": -6
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -10
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -7
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": -5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 2,
+         "label": "Cloud jobs run cleanly, but the board questions the 6-month pause.",
+         "effects": [
+          {
+           "metric": "deliveryMomentum",
+           "delta": 4
+          },
+          {
+           "metric": "leadershipAlignment",
+           "delta": -3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "groundwork": 1,
+        "ownership": 1
+       },
+       "framework": "Premature full rewrite",
+       "coaching": "Freezing all AI delivery for six months to rewrite stable nightly jobs is too costly when a specialist firm can keep them running safely.",
+       "action": "Keep stable legacy jobs running with specialist cover while your core team builds new value."
+      },
+      {
+       "title": "Bring in a legacy-support partner to shadow and run the old jobs",
+       "summary": "Contract a specialist firm to document the 14 jobs with the two veterans and operate them for two years.",
+       "tradeoff": "Adds a vendor dependency, and frees cloud engineers to keep delivering.",
+       "budgetCost": 2900000,
+       "effects": [
+        {
+         "metric": "technicalResilience",
+         "delta": 9
+        },
+        {
+         "metric": "riskExposure",
+         "delta": -8
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": 6
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": 5
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 2
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Both veterans retire smoothly with zero unplanned downtime.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": 5
+          },
+          {
+           "metric": "governanceMaturity",
+           "delta": 4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "partner"
+       ],
+       "marks": {
+        "groundwork": 1,
+        "controls": 1
+       },
+       "framework": "Strategic legacy outsourcing",
+       "coaching": "Hiring specialists for a dying skill protects operations while letting your internal team focus on the cloud platform.",
+       "action": "Use partners to ring-fence legacy maintenance, not to own your future core."
+      }
+     ]
+    },
+    {
+     "title": "Cloud cost spike from unoptimized agents",
+     "decision": "Decide how to handle a cloud data bill running 3.4x over monthly budget.",
+     "tension": "Cutting runaway queries fast versus redesigning the whole cloud architecture",
+     "stakeholder": "Chief Technology Officer",
+     "briefing": "Six active agents are re-scanning full historical tables every five minutes. Cloud compute spending hit $310,000 last month against a $90,000 plan.",
+     "deadline": "real",
+     "evidenceFavors": 2,
+     "evidence": [
+      {
+       "type": "financial",
+       "title": "Query breakdown",
+       "summary": "82% of the bill comes from just 3 poorly written agent queries.",
+       "detail": "Caching those 3 queries and switching them to hourly refreshes takes 2 weeks and cuts the bill by 74%."
+      },
+      {
+       "type": "brief",
+       "title": "The date",
+       "summary": "What the team has been told about timing.",
+       "detail": "Bramwell's annual cloud vendor commitment renews in 3 weeks. If usage is not reduced before the renewal snapshot, the vendor locks Bramwell into a $3.6 million annual tier—$2.1 million above plan."
+      }
+     ],
+     "options": [
+      {
+       "title": "Shut down four of the six agents immediately",
+       "summary": "Turn off all non-essential agents to drop cloud spending before the renewal snapshot.",
+       "tradeoff": "Cheap and cuts the bill, and disrupts live branch workflows.",
+       "budgetCost": 1400000,
+       "effects": [
+        {
+         "metric": "valueOutlook",
+         "delta": -4
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -7
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": -7
+        },
+        {
+         "metric": "riskExposure",
+         "delta": -3
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Branches complain that promised tools disappeared overnight.",
+         "effects": [
+          {
+           "metric": "leadershipAlignment",
+           "delta": -4
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": -3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "prune"
+       ],
+       "marks": {
+        "staffTrust": -1,
+        "evidence": -1
+       },
+       "framework": "Blunt cost cutting",
+       "coaching": "Turning off four live agents when 82% of the bill came from three fixable queries damaged trust unnecessarily.",
+       "action": "Inspect query logs before shutting down user-facing tools."
+      },
+      {
+       "title": "Cache the three runaway queries in two weeks",
+       "summary": "Fix the three expensive queries, add hourly refresh limits, and set automated billing alerts before renewal.",
+       "tradeoff": "Hits the renewal window and keeps all agents live, with deeper platform tuning left for later.",
+       "budgetCost": 2600000,
+       "effects": [
+        {
+         "metric": "valueOutlook",
+         "delta": 9
+        },
+        {
+         "metric": "technicalResilience",
+         "delta": 7
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": 6
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 5
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 2
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Bramwell renews at the lower tier, saving $2.1 million.",
+         "effects": [
+          {
+           "metric": "leadershipAlignment",
+           "delta": 6
+          },
+          {
+           "metric": "valueOutlook",
+           "delta": 5
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "evidence": 1,
+        "ownership": 1,
+        "groundwork": -1
+       },
+       "framework": "Targeted cost engineering",
+       "coaching": "The 3-week vendor renewal snapshot was real and worth $2.1 million. Fixing the three offending queries in two weeks solved 82% of the problem.",
+       "action": "Target the top 3 cost drivers first when a vendor billing clock is ticking."
+      },
+      {
+       "title": "Redesign the entire cloud warehouse layout over three months",
+       "summary": "Re-partition every table in the cloud platform for optimal long-term compute efficiency.",
+       "tradeoff": "Best long-term efficiency, and misses the 3-week renewal lock-in.",
+       "budgetCost": 4400000,
+       "effects": [
+        {
+         "metric": "technicalResilience",
+         "delta": 10
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": -6
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -9
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -6
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": -6
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 2,
+         "label": "Queries run cheaply, but Bramwell is stuck paying the $3.6 million tier.",
+         "effects": [
+          {
+           "metric": "technicalResilience",
+           "delta": 4
+          },
+          {
+           "metric": "valueOutlook",
+           "delta": -4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "groundwork": 1,
+        "ownership": -1
+       },
+       "framework": "Slow optimization",
+       "coaching": "Optimizing every table after the renewal snapshot locked Bramwell into $2.1 million in avoidable spend.",
+       "action": "Align technical fixes with commercial contract dates."
+      }
+     ]
+    },
+    {
+     "title": "Unifying two acquired regional warehouses",
+     "decision": "Decide how to bring two recently acquired warehouses onto Bramwell's cloud and agent stack.",
+     "tension": "Connecting them immediately versus aligning their product catalogs first",
+     "stakeholder": "Chief Technology Officer",
+     "briefing": "Bramwell bought two regional distributors with 9,000 overlapping parts and their own legacy billing software. Executives want them using Bramwell's agents to capture synergy savings.",
+     "deadline": "none",
+     "evidenceFavors": 1,
+     "evidence": [
+      {
+       "type": "operations",
+       "title": "Catalog overlap",
+       "summary": "64% of the acquired parts are identical to Bramwell's, but use different unit sizes (boxes vs. singles).",
+       "detail": "Mapping unit sizes in the cloud platform takes 6 weeks and prevents ordering 10x too many parts."
+      },
+      {
+       "type": "financial",
+       "title": "Synergy timing",
+       "summary": "Purchasing synergies are budgeted for next year, not this quarter.",
+       "detail": "There is no penalty for taking 6 weeks to map unit sizes before turning on purchasing agents."
+      }
+     ],
+     "options": [
+      {
+       "title": "Map unit sizes in the cloud catalog before turning on agents",
+       "summary": "Spend six weeks normalizing boxes versus singles in the cloud platform, then connect the two warehouses.",
+       "tradeoff": "Modest delay, and prevents costly unit-size ordering errors.",
+       "budgetCost": 1800000,
+       "effects": [
+        {
+         "metric": "technicalResilience",
+         "delta": 9
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 6
+        },
+        {
+         "metric": "riskExposure",
+         "delta": -6
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": -5
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -2
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Acquired warehouses onboard cleanly and hit synergy targets.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": 7
+          },
+          {
+           "metric": "deliveryMomentum",
+           "delta": 5
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "groundwork": 1,
+        "controls": 1
+       },
+       "framework": "Clean onboarding",
+       "coaching": "With synergies budgeted for next year, taking six weeks to align box-versus-single units avoided massive over-ordering errors.",
+       "action": "Always reconcile unit-of-measure differences before connecting acquired systems to agents."
+      },
+      {
+       "title": "Turn on purchasing agents across both warehouses this month",
+       "summary": "Connect the acquired billing feeds directly to Bramwell's agents to show fast merger progress.",
+       "tradeoff": "Fast headline, and unit mismatches trigger 10x ordering errors.",
+       "budgetCost": 4600000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 8
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": 3
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 10
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 9
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": -6
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "An agent orders 500 cases instead of 500 bolts.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": -6
+          },
+          {
+           "metric": "workforceTrust",
+           "delta": -4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "groundwork": -1,
+        "controls": -1
+       },
+       "framework": "Rushed merger integration",
+       "coaching": "Connecting unmapped unit sizes to automated purchasing agents is a classic merger trap.",
+       "action": "Never rush M&A data integration when synergies are not due immediately."
+      },
+      {
+       "title": "Pay a systems integrator to run the acquired warehouses separately",
+       "summary": "Keep the two warehouses on their own tools managed by an outside firm for two years.",
+       "tradeoff": "Avoids integration risk, and gives up purchasing synergies.",
+       "budgetCost": 3200000,
+       "effects": [
+        {
+         "metric": "riskExposure",
+         "delta": -3
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -5
+        },
+        {
+         "metric": "technicalResilience",
+         "delta": -3
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Two separate platforms double maintenance costs.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": -4
+          },
+          {
+           "metric": "leadershipAlignment",
+           "delta": -3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "partner"
+       ],
+       "marks": {
+        "ownership": -1
+       },
+       "framework": "Indefinite separation",
+       "coaching": "Keeping acquired warehouses siloed for two years forfeits the very synergies that justified buying them.",
+       "action": "Integrate high-overlap acquisitions once basic data standards are mapped."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Prove the return to the board",
+   "memory": {
+    "theme": "evidence",
+    "strength": "You brought real numbers to every stage instead of hype. The board trusts your ROI math.",
+    "gap": "We have spent millions, and half our claimed savings are still estimates. The board wants hard proof."
+   },
+   "questions": [
+    {
+     "title": "Funding year two of the agent rollout",
+     "decision": "Decide what to propose to the board for year two's $12 million AI budget.",
+     "tension": "Expanding to 20 new agent ideas versus doubling down on the three proven ones",
+     "stakeholder": "Chief Financial Officer",
+     "briefing": "Twelve months in, Bramwell has 3 agents delivering $4.8 million in verified annual savings (quoting, dispatch, freight claims) and 17 early prototypes with no proven return.",
+     "deadline": "none",
+     "evidenceFavors": 2,
+     "evidence": [
+      {
+       "type": "financial",
+       "title": "Return by agent",
+       "summary": "The 3 proven agents return 3.2x their annual cost; the 17 prototypes return 0.2x.",
+       "detail": "Rolling the 3 proven agents out to the remaining 6 branches will add another $5.4 million in verified savings."
+      },
+      {
+       "type": "people",
+       "title": "Team bandwidth",
+       "summary": "Supporting 20 different agents would require tripling the engineering team.",
+       "detail": "The board has already signaled it will not approve new headcount until margins rise 2 points."
+      }
+     ],
+     "options": [
+      {
+       "title": "Spend year two upgrading the cloud platform with no new rollouts",
+       "summary": "Pause branch rollouts to build next-generation data streaming and governance tools.",
+       "tradeoff": "Stronger tech stack, and leaves $5.4 million in proven branch savings on the table.",
+       "budgetCost": 3100000,
+       "effects": [
+        {
+         "metric": "technicalResilience",
+         "delta": 9
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 6
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -6
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": -6
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Platform is modern, but the board trims next year's budget.",
+         "effects": [
+          {
+           "metric": "leadershipAlignment",
+           "delta": -4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "groundwork": 1,
+        "evidence": -1
+       },
+       "framework": "Over-engineering",
+       "coaching": "Upgrading the platform while six branches wait for proven $5.4 million tools loses board confidence.",
+       "action": "Harvest proven returns before funding another round of pure platform upgrades."
+      },
+      {
+       "title": "Scale the three proven agents to all branches and retire the 17 prototypes",
+       "summary": "Put year-two funding behind rolling out quoting, dispatch, and freight claims company-wide, and close unverified prototypes.",
+       "tradeoff": "Drops pet projects, and delivers $5.4 million in hard margin gains.",
+       "budgetCost": 1700000,
+       "effects": [
+        {
+         "metric": "valueOutlook",
+         "delta": 11
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": 10
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": 6
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": -6
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": 4
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Verified margin gains unlock year-three expansion.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": 5
+          },
+          {
+           "metric": "leadershipAlignment",
+           "delta": 4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "focus"
+       ],
+       "marks": {
+        "evidence": 1,
+        "ownership": 1
+       },
+       "framework": "Scale winners, prune noise",
+       "coaching": "With headcount capped, scaling three agents that return 3.2x to the remaining branches is the clearest path to board-approved growth.",
+       "action": "Fund proven multi-branch rollouts before starting new prototypes."
+      },
+      {
+       "title": "Launch all 17 prototypes into production to show breadth",
+       "summary": "Push every department's prototype live so every VP has an AI tool in year two.",
+       "tradeoff": "Keeps VPs happy today, and spreads engineers across low-value tools.",
+       "budgetCost": 4800000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 7
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": 3
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 10
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 8
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Support load overwhelms engineers and margins miss target.",
+         "effects": [
+          {
+           "metric": "workforceTrust",
+           "delta": -6
+          },
+          {
+           "metric": "leadershipAlignment",
+           "delta": -6
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "evidence": -1,
+        "groundwork": -1
+       },
+       "framework": "Peanut-butter spreading",
+       "coaching": "Shipping 17 low-return prototypes without extra headcount buries the team in maintenance and misses the margin goal.",
+       "action": "Measure transformation by verified profit, not count of live agents."
+      }
+     ]
+    },
+    {
+     "title": "Lender covenant tied to working capital",
+     "decision": "Decide how to cut $9 million in excess inventory before the bank's annual review.",
+     "tension": "Activating an automated clearance agent now versus rebuilding inventory valuation first",
+     "stakeholder": "Chief Financial Officer",
+     "briefing": "Bramwell holds $24 million in slow-moving parts sitting in warehouses for over 18 months. A tested clearance agent can match slow stock to active customer quotes automatically.",
+     "deadline": "real",
+     "evidenceFavors": 3,
+     "evidence": [
+      {
+       "type": "financial",
+       "title": "Clearance trial",
+       "summary": "In a 3-week test, the clearance agent moved $1.4 million of slow stock at 82% of list price.",
+       "detail": "Manual branch clearance lists moved only $180,000 in the same period."
+      },
+      {
+       "type": "brief",
+       "title": "The date",
+       "summary": "What the team has been told about timing.",
+       "detail": "Bramwell's credit line lender measures inventory turnover in 8 weeks. Missing the working-capital covenant raises Bramwell's interest rate by 1.5 points, costing $3.2 million a year."
+      }
+     ],
+     "options": [
+      {
+       "title": "Rebuild the slow-stock accounting model first",
+       "summary": "Standardize depreciation rules across all 12 branches over four months before running any clearance agent.",
+       "tradeoff": "Cleaner accounting books, and misses the bank's 8-week covenant check.",
+       "budgetCost": 4500000,
+       "effects": [
+        {
+         "metric": "governanceMaturity",
+         "delta": 8
+        },
+        {
+         "metric": "technicalResilience",
+         "delta": 5
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -9
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": -8
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "The bank triggers the 1.5-point interest rate hike.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": -4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "groundwork": 1,
+        "ownership": -1
+       },
+       "framework": "Accounting perfection over cash",
+       "coaching": "The lender's 8-week covenant date was external and carried a $3.2 million annual penalty. Waiting four months for accounting cleanup cost real cash.",
+       "action": "Prioritize cash-generating agents when a lender covenant clock is running."
+      },
+      {
+       "title": "Write off and scrap $9 million of slow stock",
+       "summary": "Liquidated slow-moving parts to scrap dealers for 15 cents on the dollar to clear the warehouse fast.",
+       "tradeoff": "Low operating cost, and destroys $7.6 million in recoverable value.",
+       "budgetCost": 1500000,
+       "effects": [
+        {
+         "metric": "riskExposure",
+         "delta": -3
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -8
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": -5
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": -4
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "The write-off hits quarterly earnings hard.",
+         "effects": [
+          {
+           "metric": "leadershipAlignment",
+           "delta": -4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "prune"
+       ],
+       "marks": {
+        "evidence": -1
+       },
+       "framework": "Fire-sale write-off",
+       "coaching": "Scrapping parts at 15% when a tested agent already moved them at 82% destroys millions unnecessarily.",
+       "action": "Use tested matching agents to recover margin before writing off inventory."
+      },
+      {
+       "title": "Activate the clearance agent across all 12 branches now",
+       "summary": "Roll out the tested clearance agent with branch price floors to convert slow stock into cash within six weeks.",
+       "tradeoff": "Meets the bank covenant and preserves 82% value, with minor accounting reconciliation later.",
+       "budgetCost": 2800000,
+       "effects": [
+        {
+         "metric": "valueOutlook",
+         "delta": 11
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": 9
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": 8
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 3
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 2
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Bramwell clears the bank covenant with $2 million to spare.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": 5
+          },
+          {
+           "metric": "leadershipAlignment",
+           "delta": 4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "evidence": 1,
+        "ownership": 1,
+        "groundwork": -1
+       },
+       "framework": "Targeted value capture",
+       "coaching": "The lender's 8-week covenant was fixed. Deploying the tested clearance agent with price floors saved $3.2 million a year in interest.",
+       "action": "Pair a tested agent with price floors to hit hard financial deadlines."
+      }
+     ]
+    },
+    {
+     "title": "Auditing claimed AI savings",
+     "decision": "Decide how to verify the $6.2 million in savings claimed by regional VPs.",
+     "tension": "Publishing unverified claims for the annual report versus auditing them first",
+     "stakeholder": "Chief Financial Officer",
+     "briefing": "Regional VPs submitted $6.2 million in claimed AI savings, mostly from estimated hours saved. Finance can only tie $2.9 million to actual P&L lines, and wants a clean method before reporting.",
+     "deadline": "movable",
+     "evidenceFavors": 1,
+     "evidence": [
+      {
+       "type": "financial",
+       "title": "Variance check",
+       "summary": "53% of claimed savings are self-reported time estimates that never reduced overtime or headcount.",
+       "detail": "Building a shared finance-approved ROI ledger takes 4 weeks and gives every future project one standard."
+      },
+      {
+       "type": "brief",
+       "title": "The date",
+       "summary": "What the team has been told about timing.",
+       "detail": "Communications wants a headline savings number in 5 days for an internal company newsletter. The formal audited board report is not due for 10 weeks."
+      }
+     ],
+     "options": [
+      {
+       "title": "Build a finance-verified ROI ledger over four weeks",
+       "summary": "Separate hard P&L savings from soft time estimates and publish only verified numbers to the board.",
+       "tradeoff": "Skips the newsletter headline, and builds lasting board credibility.",
+       "budgetCost": 2600000,
+       "effects": [
+        {
+         "metric": "governanceMaturity",
+         "delta": 10
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": 9
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": 6
+        },
+        {
+         "metric": "riskExposure",
+         "delta": -5
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -2
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "The board approves year-two funding without pushback.",
+         "effects": [
+          {
+           "metric": "leadershipAlignment",
+           "delta": 5
+          },
+          {
+           "metric": "transformationDebt",
+           "delta": -4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "evidence": 1,
+        "controls": 1,
+        "ownership": 1
+       },
+       "framework": "Verified value accounting",
+       "coaching": "The 5-day newsletter date was internal. Taking four weeks to separate hard P&L savings from soft estimates protected executive credibility.",
+       "action": "Never report self-estimated time savings as hard financial return."
+      },
+      {
+       "title": "Publish the $6.2 million figure in five days",
+       "summary": "Accept the regional VPs' numbers to celebrate momentum in the company newsletter.",
+       "tradeoff": "Big headline today, and collapses when finance audits the books.",
+       "budgetCost": 4700000,
+       "effects": [
+        {
+         "metric": "deliveryMomentum",
+         "delta": 5
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": -9
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": -8
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 7
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": -5
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Board members question the missing $3.3 million on the P&L.",
+         "effects": [
+          {
+           "metric": "leadershipAlignment",
+           "delta": -5
+          },
+          {
+           "metric": "valueOutlook",
+           "delta": -4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "evidence": -1,
+        "controls": -1
+       },
+       "framework": "Vanity metrics",
+       "coaching": "Publishing unverified savings for an internal newsletter undermines trust with the CFO and board when the real books close.",
+       "action": "Have finance sign off on savings numbers before publishing them."
+      },
+      {
+       "title": "Hire an outside consultancy to certify the savings",
+       "summary": "Pay an external firm to interview VPs and write a third-party ROI report.",
+       "tradeoff": "Low internal effort, and still relies on soft estimates.",
+       "budgetCost": 1800000,
+       "effects": [
+        {
+         "metric": "leadershipAlignment",
+         "delta": 2
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 2
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -3
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 4
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "The board asks why internal finance could not verify its own numbers.",
+         "effects": [
+          {
+           "metric": "leadershipAlignment",
+           "delta": -3
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "partner"
+       ],
+       "marks": {
+        "ownership": -1
+       },
+       "framework": "Outsourced credibility",
+       "coaching": "An external report based on the same soft interviews does not replace an internal finance ledger.",
+       "action": "Own your own ROI math inside finance."
+      }
+     ]
+    },
+    {
+     "title": "Turning the platform into a customer portal",
+     "decision": "Decide how to monetize Bramwell's new cloud data platform and agents.",
+     "tension": "Launching a self-service ordering agent for buyers now versus keeping it internal",
+     "stakeholder": "Chief Financial Officer",
+     "briefing": "Twelve mid-sized buyers asked for direct access to Bramwell's automated quoting and stock-check agent so they can order 24/7. Internal agents have run cleanly for two quarters.",
+     "deadline": "none",
+     "evidenceFavors": 2,
+     "evidence": [
+      {
+       "type": "financial",
+       "title": "Buyer demand",
+       "summary": "The 12 buyers represent $34 million in annual spend and promised 15% more volume for 24/7 automated quoting.",
+       "detail": "The customer-facing wrapper uses the exact same governed cloud tables and spend caps already built."
+      },
+      {
+       "type": "operations",
+       "title": "Readiness check",
+       "summary": "Internal quoting agents have 99.4% uptime and 0.3% error rates over the last 6 months.",
+       "detail": "Onboarding the 12 buyers takes 6 weeks with no new core infrastructure."
+      }
+     ],
+     "options": [
+      {
+       "title": "Offer read-only stock checks to three buyers",
+       "summary": "Let three buyers view stock levels without automated quoting for another year.",
+       "tradeoff": "Lowest cost and risk, and leaves $5.1 million in promised growth behind.",
+       "budgetCost": 1600000,
+       "effects": [
+        {
+         "metric": "valueOutlook",
+         "delta": 3
+        },
+        {
+         "metric": "riskExposure",
+         "delta": -2
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -2
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": 1
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Buyers ask when actual ordering will be available.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": 2
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "pilot"
+       ],
+       "marks": {
+        "controls": 1
+       },
+       "framework": "Over-cautious pilot",
+       "coaching": "When internal uptime is 99.4% and guardrails are proven, limiting buyers to read-only checks forfeits ready revenue.",
+       "action": "Move from pilots to commercial launch once internal reliability is proven."
+      },
+      {
+       "title": "Launch the 24/7 quoting agent for all 12 buyers now",
+       "summary": "Expose the proven quoting agent to the 12 requesting buyers using existing per-customer permissions and price floors.",
+       "tradeoff": "Captures $5.1 million in new volume, and adds external support expectations.",
+       "budgetCost": 2500000,
+       "effects": [
+        {
+         "metric": "valueOutlook",
+         "delta": 12
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": 9
+        },
+        {
+         "metric": "leadershipAlignment",
+         "delta": 8
+        },
+        {
+         "metric": "workforceTrust",
+         "delta": 5
+        },
+        {
+         "metric": "riskExposure",
+         "delta": 3
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Buyer volume rises 16% and Bramwell wins market share from slower rivals.",
+         "effects": [
+          {
+           "metric": "valueOutlook",
+           "delta": 6
+          },
+          {
+           "metric": "leadershipAlignment",
+           "delta": 4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "speed"
+       ],
+       "marks": {
+        "ownership": 1,
+        "evidence": 1
+       },
+       "framework": "Monetizing proven foundations",
+       "coaching": "With 99.4% uptime and per-customer guardrails already in place, turning the internal platform into a buyer portal captures real growth.",
+       "action": "Once internal foundations are solid, turn your best agents outward to customers."
+      },
+      {
+       "title": "Rebuild the portal from scratch as a separate product",
+       "summary": "Spend nine months building a brand-new standalone e-commerce platform separate from the internal cloud stack.",
+       "tradeoff": "Clean separation, and duplicates data and cost for no clear gain.",
+       "budgetCost": 4400000,
+       "effects": [
+        {
+         "metric": "technicalResilience",
+         "delta": 5
+        },
+        {
+         "metric": "governanceMaturity",
+         "delta": 4
+        },
+        {
+         "metric": "deliveryMomentum",
+         "delta": -7
+        },
+        {
+         "metric": "valueOutlook",
+         "delta": -4
+        },
+        {
+         "metric": "transformationDebt",
+         "delta": 6
+        }
+       ],
+       "delayedEffects": [
+        {
+         "afterRounds": 1,
+         "label": "Maintaining two separate quoting stacks slows future updates.",
+         "effects": [
+          {
+           "metric": "transformationDebt",
+           "delta": 4
+          }
+         ]
+        }
+       ],
+       "tags": [
+        "foundation"
+       ],
+       "marks": {
+        "groundwork": 1
+       },
+       "framework": "Duplicate architecture",
+       "coaching": "Rebuilding a separate portal duplicates the clean cloud tables and guardrails Bramwell already spent a year building.",
+       "action": "Reuse your governed internal platform instead of building a parallel customer stack."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
