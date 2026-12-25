@@ -1,5 +1,9 @@
 # AI Transformation Lab
 
+[![Live demo](https://img.shields.io/badge/demo-live-1c5b43)](https://ai-transformation-lab.jumas.workers.dev/)
+[![Tests](https://github.com/jumas45/ai-transformation-lab/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/jumas45/ai-transformation-lab/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 **An executive decision simulator for enterprise AI transformation.**
 *Practice the decisions before the stakes are real.*
 
@@ -32,16 +36,18 @@ leaves the device unless you export it or copy it out.
 - [Quality and testing](#quality-and-testing)
 - [Deployment](#deployment)
 - [Scope and roadmap](#scope-and-roadmap)
+- [Similar projects](#similar-projects)
+- [Feedback and contributing](#feedback-and-contributing)
 - [Documentation](#documentation)
 
 ---
 
 ## Why it exists
 
-Most AI programs don't fail because the model was wrong. They fail because the
-moves happened in the wrong order. Some scale before governance can absorb it.
-Some build platforms nobody is ready to use. Some cut costs in a way that burns
-the workforce trust the next phase depends on.
+An AI program can have a good model and still go wrong because the moves happened
+in the wrong order. A company can scale before governance can absorb it, build a
+platform nobody is ready to use, or cut costs in a way that burns the workforce
+trust the next phase depends on.
 
 Leaders usually get one chance at these calls, with real budget, and the
 feedback arrives quarters later. A framework shows what good looks like at the
@@ -72,6 +78,24 @@ program.
 | **Private by design** | Local-first storage with no network calls. The production build ships a strict Content Security Policy. |
 
 ## A tour of the app
+
+**Decide.** Each stage gives you a situation, evidence to open and at least three
+options, each with a cost and a trade-off.
+
+![A decision stage with evidence, options and rationale](docs/screenshots/04-decision.png)
+
+**See the consequences.** Executives react, the scores move and some effects
+arrive in later stages.
+
+![Consequence screen in Learning Mode](docs/screenshots/05-consequence.png)
+
+**Replay one decision.** Change a single choice and compare the result with
+everything else held constant.
+
+![Controlled comparison of an alternate decision](docs/screenshots/07-counterfactual.png)
+
+<details>
+<summary><strong>Full walkthrough: all ten steps with screenshots</strong></summary>
 
 ### 1. Choose a scenario and configure your run
 
@@ -191,6 +215,8 @@ The layout adapts to phone-width screens:
 
 <img src="docs/screenshots/16-mobile-home.png" alt="Mobile layout" width="320">
 
+</details>
+
 ## Built-in scenarios
 
 | Scenario | Context | Stages |
@@ -252,6 +278,8 @@ history review and the controlled comparison exact.
 **Requirements:** Node.js 20.19 or later (required by Vite 7) and npm.
 
 ```bash
+git clone https://github.com/jumas45/ai-transformation-lab.git
+cd ai-transformation-lab
 npm install        # install dependencies
 npm run dev        # start the dev server at http://localhost:5173
 ```
@@ -382,6 +410,8 @@ thresholds are calibrated.
   npx vite-node tools/draft-report.mts path/to/draft.json   # a draft from an AI
   ```
 
+- **GitHub runs the type check, tests and build** on every pull request and every
+  push to `main`.
 - The project follows **test-driven development**: red, then green, then
   refactor. See [`AGENTS.md`](AGENTS.md).
 
@@ -414,6 +444,26 @@ One review is still open: no outside executive has checked the scenario scoring.
 The balance is tested with scripts only.
 
 See [`docs/MVP.md`](docs/MVP.md) for the full scope.
+
+## Similar projects
+
+[AI Transformation Simulator](https://github.com/makoydev/ai-transformation-simulator)
+by makoydev is also open source. You spend eight quarters as head of AI at a
+long-established company, choosing use cases and running pilots. Try it if you
+want to manage a portfolio. This project is for rehearsing single executive
+decisions, in the built-in scenarios or one you write yourself.
+
+## Feedback and contributing
+
+- **Found a bug, or have a scenario idea?**
+  [Open an issue](https://github.com/jumas45/ai-transformation-lab/issues). For a
+  bug, include the scenario, the stage and what you expected to happen.
+- **Want to change the code?** Open an issue first so we can agree on the approach.
+  [`AGENTS.md`](AGENTS.md) has the working rules, including tests before code.
+- **Lead teams or AI programs?** Comments on whether the decisions and scores feel
+  realistic are especially useful, because no outside executive has reviewed them.
+
+Issues are public, so please leave out confidential company details.
 
 ## Documentation
 

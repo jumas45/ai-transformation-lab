@@ -111,6 +111,9 @@ npm run build
 
 The generated static application is written to `dist/`.
 
+GitHub runs the same three checks on every pull request and every push to `main`
+(`.github/workflows/tests.yml`).
+
 ## Static hosting
 
 The application uses browser History API routes such as `/continue`,
