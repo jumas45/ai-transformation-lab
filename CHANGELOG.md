@@ -6,6 +6,12 @@ The format is based on Keep a Changelog.
 
 ## [Unreleased]
 
+### Added
+
+- Added SEO and social-sharing metadata (`description`, canonical URL, Open Graph,
+  and Twitter Card tags) in `index.html`, along with a brand SVG favicon, a
+  self-hosted `1200×630` Open Graph preview image, and `robots.txt` in `public/`.
+
 ## [0.1.0] - 2026-12-26
 
 First public release.
