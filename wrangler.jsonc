@@ -1,0 +1,15 @@
+{
+  // How Cloudflare serves the site. Unknown paths fall back to index.html,
+  // because the app does its own routing (docs/BUILD.md).
+  "name": "ai-transformation-lab",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  },
+  // Lets a branch build publish its own test copy. It needs no settings.
+  "previews": {}
+}

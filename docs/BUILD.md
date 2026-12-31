@@ -124,6 +124,10 @@ refreshes load the SPA correctly.
 The live site runs on Cloudflare Workers. Cloudflare builds and deploys it from
 this repository on every push to `main`.
 
+`wrangler.jsonc` holds the settings, including the `index.html` fallback. A push
+to any other branch publishes a separate test copy at its own address and leaves
+the live site alone. Test copies are public, like the repository.
+
 ### Content Security Policy
 
 `npm run build` injects a `Content-Security-Policy` meta tag into `dist/index.html`
