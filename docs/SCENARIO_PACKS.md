@@ -75,6 +75,12 @@ Three things decide what a generated question actually offers (ADR-0030):
   workstream to redirect its capacity. Which three a question offers depends on
   what it is asking.
 
+- **Asking about the date.** In Cloud Velocity, a question with a date has a
+  fourth option, "Ask to move the date" (ADR-0045). It reads the same for both
+  kinds of date. A movable date moves, and a real one does not, which costs days
+  and goodwill. The reply appears after the choice. To offer it in another
+  generated scenario, add that scenario's replies to `DATE_REPLIES` in
+  `src/scenario-deadlines.ts`, one per stage for each kind of date.
 - **What the move is called.** A move is named and described for the stage it is
   offered at, not for its shape (ADR-0033). Buying a partner in to set the
   mandate and buying one in to land a committed number score differently, so

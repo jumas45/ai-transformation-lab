@@ -222,7 +222,7 @@ export const MOVABLE_DATES: Record<string, string[]> = {
 
 /**
  * What the person who set the date says when a player asks to move it, in stage
- * order. A scenario without rows does not offer the choice. On trial in one.
+ * order. A scenario without rows does not offer the choice (ADR-0045).
  */
 export const DATE_REPLIES: Record<string, { movable: string[]; real: string[] }> = {
   "saas-ai-scale": {

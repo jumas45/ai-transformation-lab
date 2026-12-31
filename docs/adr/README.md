@@ -46,3 +46,4 @@
 | ADR-0042 | Real cases appear after the choice, with their sources | Accepted | 2026-12-25 |
 | ADR-0043 | Budgets that can run out | Accepted | 2026-12-25 |
 | ADR-0044 | AI drafts follow the same rules as the built-ins | Accepted | 2026-12-25 |
+| ADR-0045 | A player can ask to move a date | Accepted | 2027-01-01 |

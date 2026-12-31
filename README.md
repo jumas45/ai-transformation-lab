@@ -66,6 +66,7 @@ program.
 | **Eight dimensions** | Value, momentum, workforce trust, risk exposure, governance, resilience, leadership alignment and transformation debt |
 | **Delayed consequences** | Every option has a second-order effect that lands in a later stage |
 | **Executives who remember** | Five invented executives react to each choice and bring up earlier ones in later stages |
+| **Dates to question** | Some deadlines are real and some were picked for convenience. The evidence says which. In Cloud Velocity you can also ask to move the date, and live with the answer |
 | **Real cases** | 15 sourced events, shown after a choice in Learning Mode and listed in the report. Most questions have none |
 | **Explainable scoring** | Every metric change traces back to a specific decision, delayed effect or stated rule |
 | **Controlled comparison** | Change one past decision and recalculate the run, with everything else held constant |
@@ -308,6 +309,7 @@ Release verification requires all three to pass: `npm run test`,
 ```text
 .
 ├── index.html
+├── public/                        # Favicon, link preview image and robots.txt
 ├── src/
 │   ├── engine.ts                  # Deterministic simulation core (pure, no React/storage)
 │   ├── executives.ts              # Five executives, their support and their reactions (pure)
@@ -322,6 +324,7 @@ Release verification requires all three to pass: `npm run test`,
 │   ├── scenario-billable-hour.ts  # Second hand-authored scenario
 │   ├── scenario-agentic.ts        # Third hand-authored scenario
 │   ├── scenario-packs.ts          # Generated industry + core scenarios
+│   ├── scenario-deadlines.ts      # Real and movable dates, and the replies to asking
 │   ├── scenario-designer.ts       # Versioned question library and scenario lifecycle
 │   ├── scenario-blueprint.ts      # AI-assisted scenario import
 │   ├── scenario-quality.ts        # Executable content quality bar
