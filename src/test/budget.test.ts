@@ -56,7 +56,9 @@ describe("budgets", () => {
   it.each(cases)("%s keeps every option at its price", (id, scenario) => {
     const costs = scenario.stages
       .flatMap((stage, i) => [scenario.rounds[i], ...(scenario.roundVariants[stage.id] ?? [])])
-      .flatMap((round) => round.options.map((option) => option.budgetCost));
+      // The trial's added choice has its own price check (ask-to-move.test.ts).
+      .flatMap((round) => round.options.filter((option) => !option.tags.includes("ask")))
+      .map((option) => option.budgetCost);
     const digest = costs.reduce((hash, cost) => (hash * 31 + cost) % 1_000_000_007, 7);
     expect([costs.length, costs.reduce((a, b) => a + b, 0), digest]).toEqual(PRICES[id]);
   });

@@ -183,6 +183,8 @@ const MOVE_MARKS: Record<string, Marks> = {
   accelerate: { C: -1, E: -1, O: -1, P: -1 },
   partner: { O: -1, T: -1, P: -1 },
   redirect: { O: 1, P: 1 },
+  // The team saw somebody go and ask for the time they needed.
+  ask: { P: 1 },
 };
 
 /** The hand-written options, read one by one. */

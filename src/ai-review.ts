@@ -237,6 +237,7 @@ function formatRound(
     ...round.options.map((option, optionIndex) =>
       formatOption(option, optionIndex, option.id === decision.optionId),
     ),
+    ...(decision.reply ? [`What they were told after choosing: ${decision.reply}`] : []),
     `Their written rationale for choosing ${decision.optionTitle}: "${decision.rationale}"`,
   );
 

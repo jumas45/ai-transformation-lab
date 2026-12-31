@@ -3619,6 +3619,34 @@ describe("completed play export and import", () => {
     expect(blocked).toBeGreaterThan(0);
   });
 
+  it.each(["learning", "assessment"] as const)(
+    "shows what the person who set the date said, after asking, in %s mode",
+    async (mode) => {
+      const user = userEvent.setup();
+      // This draw has dated questions before the last stage and on it.
+      vi.spyOn(globalThis.crypto, "randomUUID").mockReturnValue(
+        "00000000-0000-4000-8000-000000000001",
+      );
+      render(<App />);
+      await user.selectOptions(screen.getByRole("combobox", { name: /scenario/i }), "saas-ai-scale");
+      await startSession(user, mode);
+      let answers = 0;
+      while (screen.queryByRole("button", { name: /submit decision/i })) {
+        expect(screen.queryByRole("heading", { name: "The answer" })).toBeNull();
+        const ask = screen.queryByRole("radio", { name: /ask to move the date/i });
+        await user.click(ask ?? screen.getAllByRole("radio")[0]);
+        await user.type(screen.getByLabelText(/decision rationale/i), "Find out who chose the date.");
+        await user.click(screen.getByRole("button", { name: /submit decision/i }));
+        const heading = screen.queryByRole("heading", { name: "The answer" });
+        expect(Boolean(heading)).toBe(Boolean(ask));
+        if (ask) answers += 1;
+        const next = screen.queryByRole("button", { name: /continue to stage/i });
+        if (next) await user.click(next);
+      }
+      expect(answers).toBeGreaterThan(0);
+    },
+  );
+
   it("opens every screen of a run at the top", async () => {
     const user = userEvent.setup();
     const scrolled = vi.spyOn(window, "scrollTo").mockImplementation(() => {});

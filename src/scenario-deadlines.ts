@@ -220,6 +220,31 @@ export const MOVABLE_DATES: Record<string, string[]> = {
   ],
 };
 
+/**
+ * What the person who set the date says when a player asks to move it, in stage
+ * order. A scenario without rows does not offer the choice. On trial in one.
+ */
+export const DATE_REPLIES: Record<string, { movable: string[]; real: string[] }> = {
+  "saas-ai-scale": {
+    movable: [
+      "Marketing agreed. The announcement moves to next quarter's event.",
+      "Sales agreed. Neither customer had asked for a date, so the demonstrations can wait.",
+      "The team agreed to set a new release date, now that the test results are in.",
+      "The CEO agreed. The all-hands will cover how the new jobs are being designed instead.",
+      "Investor relations agreed. The AI slide can follow a month later, as it did last year.",
+      "The platform group agreed. No product was waiting on its 60-day target.",
+    ],
+    real: [
+      "There was nobody to ask. The rival sets its own event date, and the 9 accounts will be there.",
+      "Both design partners said no. They choose a supplier in 6 weeks.",
+      "The customer said no. It wants proof in 30 days or the contract goes to tender.",
+      "There was nobody to ask. Customers renew in 7 weeks whatever the plan says.",
+      "The board said no. Next year's budget is set in 4 weeks.",
+      "The model provider said no. The version is switched off in 60 days for every customer.",
+    ],
+  },
+};
+
 export interface StageDate {
   text: string;
   /** Nothing is lost if this date slips. */

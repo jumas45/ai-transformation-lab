@@ -2008,6 +2008,24 @@ legend {
 }
 
 .coach-card,
+.date-reply {
+  margin: 24px 0;
+  padding: 18px 22px;
+  background: #fbf4e4;
+  border: 1px solid #e3cf9f;
+  border-radius: 2px 18px 2px 2px;
+}
+
+.date-reply h2,
+.date-reply p {
+  margin: 0;
+}
+
+.date-reply p {
+  margin-top: 6px;
+  line-height: 1.55;
+}
+
 .learning-note,
 .assessment-note {
   margin: 24px 0;

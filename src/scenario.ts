@@ -39,6 +39,8 @@ export interface DecisionOption {
   framework: string;
   coaching: string;
   action: string;
+  /** What somebody says back. Shown only after the option is chosen. */
+  reply?: string;
   /** What choosing this builds (+1) or weakens (-1), for later questions. */
   marks?: Partial<Record<MemoryTheme, 1 | -1>>;
 }
