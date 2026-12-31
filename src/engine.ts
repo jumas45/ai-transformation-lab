@@ -95,6 +95,8 @@ export interface DecisionRecord extends DecisionSubmission {
   framework: string;
   tags: string[];
   action: string;
+  /** What somebody said back, for a choice that asked for something. */
+  reply?: string;
   submittedAt: string;
   beforeMetrics: GameMetrics;
   afterMetrics: GameMetrics;
@@ -1193,6 +1195,7 @@ export function submitDecision(
     framework: option.framework,
     tags: [...option.tags],
     action: option.action,
+    ...(option.reply && { reply: option.reply }),
     submittedAt: new Date().toISOString(),
     beforeMetrics,
     afterMetrics: clone(interaction.metrics),

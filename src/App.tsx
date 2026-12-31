@@ -35,7 +35,8 @@ import {
   type ExecutiveReport,
   type GameMode,
   type SimulationConfig,
-  type SimulationState,
+  type DecisionRecord,
+  SimulationState,
   type ThresholdGuidance,
   type ThresholdPreset,
 } from "./engine";
@@ -2058,6 +2059,16 @@ function DecisionRound({
   );
 }
 
+function DateReply({ decision }: { decision?: DecisionRecord }) {
+  if (!decision?.reply) return null;
+  return (
+    <section className="date-reply">
+      <h2>The answer</h2>
+      <p>{decision.reply}</p>
+    </section>
+  );
+}
+
 function Consequence({
   state,
   round,
@@ -2077,6 +2088,7 @@ function Consequence({
     <article className="consequence-card reveal">
       <p className="eyebrow">Decision registered</p>
       <h1>{consequence.optionTitle}</h1>
+      <DateReply decision={state.decisions[state.decisions.length - 1]} />
       <ExecutiveReactions
         decision={state.decisions[state.decisions.length - 1]}
         scenarioId={state.scenarioId}
@@ -2596,6 +2608,8 @@ function OutcomeReport({
           })}
         </div>
       </section>
+
+      <DateReply decision={state.decisions[state.decisions.length - 1]} />
 
       <ExecutiveVerdicts
         final={state.metrics}

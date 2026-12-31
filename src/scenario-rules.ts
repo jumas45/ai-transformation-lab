@@ -39,7 +39,8 @@ type Rule = (round: ScenarioRound, open: DecisionOption[]) => DecisionOption;
 const byKind =
   (kind: ReturnType<typeof kindOf>): Rule =>
   (_round, open) =>
-    open.find((option) => kindOf(option) === kind) ?? open[0];
+    open.find((option) => kindOf(option) === kind && !option.tags.includes("ask")) ??
+    open[0];
 const byPosition =
   (position: number): Rule =>
   (_round, open) =>

@@ -15,7 +15,7 @@ import {
 import { billableHourScenario } from "./scenario-billable-hour";
 import { AGENTIC_STAGE_TITLES, agenticPools } from "./scenario-agentic";
 import { withMemory } from "./scenario-memory";
-import { stageDate } from "./scenario-deadlines";
+import { DATE_REPLIES, stageDate } from "./scenario-deadlines";
 import { PRESSURE_FACTS, STAGE_FACTS } from "./scenario-facts";
 import { DEFAULT_SCORING_WEIGHTS } from "./engine";
 
@@ -263,6 +263,48 @@ const TIME_TAKEN: MetricEffect[] = [
   { metric: "deliveryMomentum", delta: 3 },
   { metric: "leadershipAlignment", delta: 3 },
   { metric: "workforceTrust", delta: 2 },
+];
+
+/** Asked, and the date moved: the time is used well and nobody is surprised. */
+const DATE_MOVED: MetricEffect[] = [
+  { metric: "leadershipAlignment", delta: 10 },
+  { metric: "workforceTrust", delta: 8 },
+  { metric: "valueOutlook", delta: 1 },
+  { metric: "technicalResilience", delta: 4 },
+  { metric: "governanceMaturity", delta: 4 },
+  { metric: "riskExposure", delta: -4 },
+  { metric: "transformationDebt", delta: -4 },
+  { metric: "deliveryMomentum", delta: -2 },
+];
+const DATE_MOVED_PAYOFF: DelayedEffect[] = [
+  {
+    afterRounds: 1,
+    label: "The extra time was used, so little had to be redone.",
+    effects: [
+      { metric: "deliveryMomentum", delta: 6 },
+      { metric: "valueOutlook", delta: 5 },
+      { metric: "transformationDebt", delta: -4 },
+    ],
+  },
+];
+/** Asked, and refused: the days are gone and the date still stands. */
+const DATE_REFUSED: MetricEffect[] = [
+  { metric: "deliveryMomentum", delta: -8 },
+  { metric: "leadershipAlignment", delta: -7 },
+  { metric: "valueOutlook", delta: -5 },
+  { metric: "workforceTrust", delta: 1 },
+  { metric: "riskExposure", delta: 5 },
+  { metric: "transformationDebt", delta: 3 },
+];
+const DATE_REFUSED_COST: DelayedEffect[] = [
+  {
+    afterRounds: 1,
+    label: "The days spent asking came out of the time to deliver.",
+    effects: [
+      { metric: "valueOutlook", delta: -4 },
+      { metric: "transformationDebt", delta: 3 },
+    ],
+  },
 ];
 
 interface Circumstance {
@@ -1545,6 +1587,39 @@ const OPTION_SHAPES: Record<
     ),
 };
 
+/**
+ * Going back to whoever set the date (trial, one scenario). The wording is the
+ * same for both kinds of date, so only the evidence says which answer to expect.
+ */
+function askToMove(
+  context: OptionContext,
+  scenarioId: string,
+  movable: boolean,
+): DecisionOption[] {
+  const replies = DATE_REPLIES[scenarioId];
+  if (!replies) return [];
+  return [
+    {
+      ...option(
+        `${context.prefix}-ask`,
+        "Ask to move the date",
+        "Go back to whoever set the date, explain what more time would buy, and plan around the answer.",
+        "A yes buys time to do it properly. A no costs days and some goodwill.",
+        Math.round(context.investment * 0.9),
+        movable ? DATE_MOVED : DATE_REFUSED,
+        ["ask", context.profileId],
+        context.framework,
+        movable
+          ? "The date was chosen for convenience, so asking cost little and bought real time. The evidence said as much."
+          : "The date belonged to somebody with a reason for it. The evidence said so, and asking used days you needed.",
+        "Before asking, write down who chose the date, why, and what is lost if it slips.",
+        movable ? DATE_MOVED_PAYOFF : DATE_REFUSED_COST,
+      ),
+      reply: replies[movable ? "movable" : "real"][context.stageIndex],
+    },
+  ];
+}
+
 function makeAdditionalQuestion(
   scenario: PlayableScenario,
   stage: ScenarioStage,
@@ -1566,6 +1641,16 @@ function makeAdditionalQuestion(
     150_000,
     Math.round(priceBaseFor(scenario) * (0.018 + profileIndex * 0.004)),
   );
+
+  const context: OptionContext = {
+    prefix,
+    investment,
+    stageIndex,
+    pressure,
+    baseRound,
+    framework: profile.framework,
+    profileId: profile.id,
+  };
 
   return {
     id: prefix,
@@ -1595,16 +1680,8 @@ function makeAdditionalQuestion(
           `Any new work draws on the same team, and ${pressureFact[0].toLowerCase()}${pressureFact.slice(1)}`,
       },
     ],
-    options: profile.shapes.map((shape) => {
-      const base = OPTION_SHAPES[shape]({
-        prefix,
-        investment,
-        stageIndex,
-        pressure,
-        baseRound,
-        framework: profile.framework,
-        profileId: profile.id,
-      });
+    options: profile.shapes.map((shape): DecisionOption => {
+      const base = OPTION_SHAPES[shape](context);
       if (date) {
         const { movable, ...held } = UNDER_DEADLINE[shape];
         const { coaching = base.coaching, extra } = date.movable ? movable : held;
@@ -1625,7 +1702,7 @@ function makeAdditionalQuestion(
             effects: addEffects(base.effects, SCARCE_PEOPLE_COST),
           }
         : { ...base, ...words };
-    }),
+    }).concat(date ? askToMove(context, scenario.id, date.movable) : []),
   };
 }
 
@@ -1671,11 +1748,14 @@ function expandQuestionPools(scenario: PlayableScenario): PlayableScenario {
 }
 
 function turnOptions(round: ScenarioRound, by: number): ScenarioRound {
-  const start = by % round.options.length;
-  return {
-    ...round,
-    options: [...round.options.slice(start), ...round.options.slice(0, start)],
-  };
+  const isAsk = (option: DecisionOption) => option.tags.includes("ask");
+  const ask = round.options.filter(isAsk);
+  const others = round.options.filter((option) => !isAsk(option));
+  const start = by % others.length;
+  const turned = [...others.slice(start), ...others.slice(0, start)];
+  // The others keep the order they had without it, and it moves around them.
+  turned.splice((by + round.sequence) % (others.length + 1), 0, ...ask);
+  return { ...round, options: turned };
 }
 
 const industryDefinitions: ScenarioPackDefinition[] = [
