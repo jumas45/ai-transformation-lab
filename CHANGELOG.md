@@ -8,9 +8,10 @@ The format is based on Keep a Changelog.
 
 ### Added
 
-- On trial in Cloud Velocity: when a question has a date, you can ask whoever set
+- In Cloud Velocity, when a question has a date, you can ask whoever set
   it to move it. The answer appears after you choose. A date picked for
-  convenience moves, and a real one does not, which costs you days and goodwill.
+  convenience moves, and a real one does not, which costs you days and goodwill
+  (ADR-0045).
 - Added SEO and social-sharing metadata (`description`, canonical URL, Open Graph,
   and Twitter Card tags) in `index.html`, along with a brand SVG favicon, a
   self-hosted `1200×630` Open Graph preview image, and `robots.txt` in `public/`.

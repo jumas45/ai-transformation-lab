@@ -1588,7 +1588,7 @@ const OPTION_SHAPES: Record<
 };
 
 /**
- * Going back to whoever set the date (trial, one scenario). The wording is the
+ * Going back to whoever set the date (ADR-0045). The wording is the
  * same for both kinds of date, so only the evidence says which answer to expect.
  */
 function askToMove(
