@@ -8,10 +8,12 @@ The format is based on Keep a Changelog.
 
 ### Added
 
-- In Cloud Velocity, when a question has a date, you can ask whoever set
-  it to move it. The answer appears after you choose. A date picked for
-  convenience moves, and a real one does not, which costs you days and goodwill
-  (ADR-0045).
+- When a question has a date, you can ask whoever set it to move it. The answer
+  appears after you choose. A date picked for convenience moves, and a real one
+  does not, which costs you days and goodwill. It is in all 14 scenarios that
+  have dated questions, each with its own wording and answers (ADR-0045,
+  ADR-0046). The default score goal moves by one point in Cloud Velocity, The
+  Billable Hour, Public Value, Shadow AI Crisis and Legacy Transformation.
 - Added SEO and social-sharing metadata (`description`, canonical URL, Open Graph,
   and Twitter Card tags) in `index.html`, along with a brand SVG favicon, a
   self-hosted `1200×630` Open Graph preview image, and `robots.txt` in `public/`.

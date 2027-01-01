@@ -40,6 +40,7 @@ const scoringRules = [
 
 const buildingBlocks = [
   ["Evidence", "The facts available at decision time."],
+  ["Dates", "On some questions. The evidence says who chose the date, and you can ask to move it."],
   ["Choices", "Distinct, credible executive tradeoffs."],
   ["Immediate effects", "Near-term consequences."],
   ["Delayed effects", "Consequences that appear later."],

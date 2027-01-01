@@ -153,7 +153,9 @@ const kindOf = (option: DecisionOption) =>
       ? "foundation"
       : "balanced";
 const kind = (wanted: string, options: DecisionOption[]) =>
-  options.find((option) => kindOf(option) === wanted) ?? options[0];
+  // Asking about the date is its own choice, with its own tests (ask-to-move.test.ts).
+  options.find((option) => kindOf(option) === wanted && !option.tags.includes("ask")) ??
+  options[0];
 const byCost = (options: DecisionOption[]) =>
   [...options].sort((a, b) => a.budgetCost - b.budgetCost);
 

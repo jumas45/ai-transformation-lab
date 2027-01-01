@@ -3587,7 +3587,9 @@ describe("completed play export and import", () => {
     expect(closed()).toHaveLength(0);
     let seen = 0;
     while (screen.queryByRole("button", { name: /submit decision/i })) {
-      expect(screen.getAllByRole("radio")).toHaveLength(3);
+      // A question with a date has a fourth choice: asking to move it.
+      const choices = screen.queryByText("The date") ? 4 : 3;
+      expect(screen.getAllByRole("radio")).toHaveLength(choices);
       seen += closed().length;
       if (closed().length) expect(screen.getAllByText(/over budget: you have \$/i)).toHaveLength(closed().length);
       const open = screen.getAllByRole<HTMLInputElement>("radio").filter((radio) => !radio.disabled);

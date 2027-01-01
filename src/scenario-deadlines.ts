@@ -220,12 +220,37 @@ export const MOVABLE_DATES: Record<string, string[]> = {
   ],
 };
 
+/** How a scenario lets a player ask for a later date, and what comes back. */
+export interface DateRequest {
+  title: string;
+  summary: string;
+  /** What is said when the date can move, in stage order. */
+  movable: string[];
+  /** What is said when it cannot, in stage order. */
+  real: string[];
+  /**
+   * Extra goodwill from a yes. What a scenario's board counts changes what the
+   * other choices are worth, and asking has to beat missing a date in silence.
+   */
+  yesGain?: number;
+  /**
+   * Extra staff trust lost to a no, because the team now has to rush. Used where
+   * asking would be too safe. Below zero where a no would otherwise be worse
+   * than missing the date in silence.
+   */
+  rushCost?: number;
+}
+
 /**
- * What the person who set the date says when a player asks to move it, in stage
- * order. A scenario without rows does not offer the choice (ADR-0045).
+ * Asking whoever set a date to move it (ADR-0046). The title and
+ * summary never say which kind of date it is. Only the evidence does. A
+ * scenario without an entry does not offer the choice.
  */
-export const DATE_REPLIES: Record<string, { movable: string[]; real: string[] }> = {
+export const DATE_REQUESTS: Record<string, DateRequest> = {
   "saas-ai-scale": {
+    title: "Ask to move the date",
+    summary:
+      "Go back to whoever set the date, explain what more time would buy, and plan around the answer.",
     movable: [
       "Marketing agreed. The announcement moves to next quarter's event.",
       "Sales agreed. Neither customer had asked for a date, so the demonstrations can wait.",
@@ -241,6 +266,278 @@ export const DATE_REPLIES: Record<string, { movable: string[]; real: string[] }>
       "There was nobody to ask. Customers renew in 7 weeks whatever the plan says.",
       "The board said no. Next year's budget is set in 4 weeks.",
       "The model provider said no. The version is switched off in 60 days for every customer.",
+    ],
+  },
+  "financial-services-governance": {
+    title: "Request an extension",
+    summary:
+      "Put the request in writing to whoever set the date, with what the extra time would fix, and plan around the reply.",
+    rushCost: 8,
+    movable: [
+      "Communications agreed. The annual report can go out without the statement.",
+      "The call center agreed. It had planned nothing around the promise.",
+      "Internal audit agreed to wait for the complete version.",
+      "The training team agreed to rebook. It had only picked the day the room was free.",
+      "The chair agreed to move the case to the next meeting.",
+    ],
+    real: [
+      "The supervisor said no. Without a reply in 30 days, it records a finding.",
+      "The supplier said no. Its staff have already been released.",
+      "The regulator said no. It samples the notices in 6 weeks, ready or not.",
+      "There was nobody to ask. The competitor is already talking to your bankers.",
+      "The board said no. The funding freeze follows this meeting.",
+    ],
+  },
+  "healthcare-clinical-adoption": {
+    title: "Ask whether the date can wait",
+    summary:
+      "Speak to whoever set the date, explain what more preparation means for patients and staff, and plan around the answer.",
+    yesGain: 1,
+    rushCost: 8,
+    movable: [
+      "The magazine agreed and will run one of its other stories.",
+      "The vendor agreed to extend the discount, for the third time this year.",
+      "The project board agreed to change the milestone.",
+      "The forum organizers agreed. They had wanted a discussion, not an announcement.",
+      "The finance director agreed to waive the rule.",
+    ],
+    real: [
+      "There was nobody to ask. Winter starts in 6 weeks and the agencies are full.",
+      "The physicians said no. They will cut clinic hours in 60 days.",
+      "The answer was no. The overnight specialists leave both wards in 5 weeks.",
+      "The union said no. The contract vote is in 4 weeks.",
+      "The state said no. It decides in 30 days and accepts one submission.",
+    ],
+  },
+  "manufacturing-intelligent-operations": {
+    title: "Ask to reschedule",
+    summary:
+      "Go to whoever set the date with what the plants need to be ready, and set the work to the answer.",
+    rushCost: 4,
+    yesGain: 2,
+    movable: [
+      "Headquarters agreed. The quarterly review can go ahead without that slide.",
+      "The supplier accepted a later order. The framework contract fixes its prices for a year.",
+      "The project sponsor agreed to a new plan. Nobody had updated the old one since spring.",
+      "The visitors agreed. They had asked to see the current process anyway.",
+      "The program office agreed to set the date from what each plant needs.",
+    ],
+    real: [
+      "The customer said no. Its review is in 6 weeks and the second source is ready.",
+      "The plant manager said no. After this shutdown, the next is 11 months later.",
+      "The insurer said no. Cover ends in 45 days unless vendor access changes.",
+      "The 9 technicians said no. They leave at the end of next month.",
+      "The tax office said no. The credit closes in 8 weeks.",
+    ],
+  },
+  "government-responsible-services": {
+    title: "Ask for a revised date",
+    summary:
+      "Write to whoever set the date, state what the public gains from more time, and plan around the reply.",
+    rushCost: 2,
+    movable: [
+      "The minister's office agreed, as its letter had said it would.",
+      "Communications agreed. The new logo can launch without the chatbot.",
+      "The department agreed to move its own target.",
+      "The consultant agreed to redraw the plan, and the union welcomed it.",
+      "The clerk agreed and booked the slot in 9 weeks.",
+      "The manager agreed. The template can follow when it is ready.",
+    ],
+    real: [
+      "The court said no. The plan is due within 45 days.",
+      "The mailing team said no. The 310,000 letters go out in 6 weeks.",
+      "The legal team said no. The pilot's authority ends in 60 days.",
+      "The federal office said no. Money not committed in 7 weeks is lost.",
+      "The committee said no. It has already postponed the hearing once.",
+      "The suppliers said no. Both contracts renew in 30 days on the old terms.",
+    ],
+  },
+  "retail-margin-growth": {
+    title: "Push back on the date",
+    summary:
+      "Ask whoever set the date for more time, show what it would save in stores, and plan around the answer.",
+    yesGain: 2,
+    movable: [
+      "The organizers agreed. The offsite can open the discussion, and the decision can come later.",
+      "The agency agreed to provide the team in spring instead.",
+      "The pricing team agreed. Its date came from a demo, not from a customer.",
+      "Head office agreed, which is what 6 of the 9 regional managers had asked for.",
+      "The launch team agreed. No store or supplier was waiting for the date.",
+    ],
+    real: [
+      "The suppliers said no. Next season's terms are fixed in 4 weeks.",
+      "The buying team said no. It commits the $180M in 6 weeks.",
+      "There was nobody to ask. The competitor starts matching prices next month.",
+      "Store operations said no. Holiday hiring closes in 5 weeks.",
+      "The systems team said no. After 7 weeks, nothing changes until the season ends.",
+    ],
+  },
+  "energy-resilient-operations": {
+    title: "Ask for more lead time",
+    summary:
+      "Take the reliability case to whoever set the date, and plan the crews around the answer.",
+    yesGain: 4,
+    movable: [
+      "The innovation team agreed. The showcase accepts work in progress.",
+      "The vendor agreed to wait. The date suited its own sales quarter.",
+      "The scorecard owner agreed to move the date, as the security lead had wanted.",
+      "The training team agreed. Dispatchers will train after storm season.",
+      "The planning team agreed. Two rounds of review still follow the first draft.",
+    ],
+    real: [
+      "There was nobody to ask. Storm season opens in 8 weeks.",
+      "Grid control said no. The outage window closes in 6 weeks.",
+      "The security agency said no. Every utility has the same 45 days.",
+      "The 6 dispatchers said no. They retire in 10 weeks.",
+      "The rate commission said no. The next cycle is 2 years away.",
+    ],
+  },
+  "startup-ai-native-growth": {
+    title: "Ask for a few more weeks",
+    summary:
+      "Be open with whoever set the date about what is not ready, and plan the runway around the answer.",
+    yesGain: 2,
+    movable: [
+      "The launch site agreed. It posts new products every week.",
+      "The adviser agreed. The target was the founders' own.",
+      "The team agreed to wait. It only wanted the page because a competitor had one.",
+      "The investor agreed to keep talking after the audit.",
+      "The team agreed. The new website can launch before the new prices.",
+    ],
+    real: [
+      "There was nobody to ask. The rival opens sales in 6 weeks.",
+      "Both users said no. They decide when their pilots end in 5 weeks.",
+      "The buyer said no. Its budget closes in 30 days and does not carry over.",
+      "The investor said no. The term sheet expires in 3 weeks.",
+      "The bank said no. It reviews the credit line in 6 weeks.",
+    ],
+  },
+  "shadow-ai-crisis": {
+    title: "Ask for time to check first",
+    summary:
+      "Contact whoever set the date, say what is still being checked, and plan around the answer.",
+    yesGain: 1,
+    rushCost: 8,
+    movable: [
+      "The communications lead agreed. No outlet had asked for a statement.",
+      "The department head agreed to report progress instead.",
+      "The supplier agreed to a later slot. It offers them every week.",
+      "The CEO agreed. The party can go ahead without a promise about trust.",
+      "The print team agreed to hold the posters.",
+    ],
+    real: [
+      "The reporter said no. The story runs in 48 hours.",
+      "The client said no. It wants confirmation in 10 days.",
+      "Both business units said no. They will sign their own contracts in 3 weeks.",
+      "The survey team said no. Every employee gets the results in 2 weeks.",
+      "The CEO said no. Her budget closes in 4 weeks, and she leaves the role in 5.",
+    ],
+  },
+  "cost-cutting-mandate": {
+    title: "Challenge the date",
+    summary:
+      "Ask whoever set the date what it rests on, show what more time would save, and plan around the answer.",
+    yesGain: 1,
+    rushCost: 8,
+    movable: [
+      "Finance agreed. The CEO had said the principles matter more than the day.",
+      "The reseller agreed. It had offered the same price last quarter.",
+      "The automation team agreed. Only its own record was at stake.",
+      "HR agreed to take the full quarter it was allowed.",
+      "Finance agreed to keep the interim version short. The final report is 3 months later.",
+    ],
+    real: [
+      "The CEO said no. Investors hear the plan in 3 weeks.",
+      "The supplier said no. The contract renews for 3 years in 5 weeks.",
+      "The landlord said no. The lease ends in 60 days.",
+      "Finance said no. Final headcount is due in 4 weeks, with or without role designs.",
+      "The CFO said no. Savings not booked by quarter end come out of next year's budgets.",
+    ],
+  },
+  "innovation-first": {
+    title: "Negotiate the date",
+    summary:
+      "Ask whoever set the date for room to finish the test, and plan the portfolio around the answer.",
+    yesGain: 1,
+    movable: [
+      "The retreat organizers agreed. Last year's thesis was rewritten a month later anyway.",
+      "The hackathon team agreed to take sketches instead of experiments.",
+      "Legal agreed to a later date. The first one only filled a gap in the project plan.",
+      "The program team agreed to a later start. The date had been picked by lottery.",
+      "The directors agreed. They would rather have fewer, better options late.",
+    ],
+    real: [
+      "The parent company said no. Uncommitted money goes back in 6 weeks.",
+      "The university said no. It will offer its team to the competitor in 30 days.",
+      "The customer said no. It has no later date for the test.",
+      "Operations said no. The 5 specialists move in 5 weeks unless they are placed.",
+      "The patent office said no. The response period ends in 60 days.",
+    ],
+  },
+  "legacy-transformation": {
+    title: "Renegotiate the date",
+    summary:
+      "Go back to whoever set the date with what the migration still needs, and plan around the answer.",
+    yesGain: 3,
+    rushCost: -3,
+    movable: [
+      "The program office agreed to start its reporting cycle later.",
+      "The regional lead agreed. The date was about a promotion review, not the migration.",
+      "The platform team agreed. No unit had scheduled work that needed it.",
+      "The program office agreed. 4 of the 5 regions had already asked for longer.",
+      "The partner agreed and will honor the discount later.",
+      "The brand team agreed. The handbook can follow the new name.",
+      "Finance agreed to wait for real savings.",
+    ],
+    real: [
+      "The supplier said no. The support contract renews for 5 years in 8 weeks.",
+      "The region said no. It launches its own order system in 6 weeks.",
+      "The data center landlord said no. The lease ends in 90 days and cannot be extended.",
+      "The new COO said no. The decision comes in 30 days.",
+      "The license vendor said no. The price goes up 40% in 7 weeks.",
+      "The acquired unit said no. It joins in 10 weeks and needs a platform then.",
+      "Finance said no. The $15M comes out of budgets in 4 weeks.",
+    ],
+  },
+  "silicon-horizon": {
+    title: "Ask for a later date",
+    summary:
+      "Take the engineering case to whoever set the date, show what the extra weeks would protect, and plan around the answer.",
+    yesGain: 3,
+    movable: [
+      "The CEO agreed. She will open the keynote with one of her other themes.",
+      "The vendor accepted a later order. The date was about its year-end number, not yours.",
+      "The safety lead agreed at once and moved the review to 60 days.",
+      "The newsletter editor agreed. The roles can run in a later issue, once they are ready.",
+      "The board secretary moved you to the following meeting, which has more room.",
+    ],
+    real: [
+      "The customer said no. It reviews every supplier's technology plan in 5 weeks.",
+      "The line manager said no. Tool time is allocated once and then fixed for 2 quarters.",
+      "The inspector said no. The visit is in 30 days.",
+      "Both sides of the contract said no. It is signed in 6 weeks.",
+      "The board said no. It wants to approve capital before the forecast arrives.",
+    ],
+  },
+  "professional-services-billable-hour": {
+    title: "Ask for more time",
+    summary:
+      "Call whoever set the date, say what a better answer needs, and staff the work around what they tell you.",
+    movable: [
+      "The website team agreed. The AI page can be added after launch.",
+      "The supplier agreed and extended the trial, as it had offered.",
+      "The risk partner agreed to leave the file open, and the client was glad to hear it.",
+      "The pay committee agreed to decide at its meeting in 10 weeks.",
+      "The magazine agreed to leave you out of this issue. No client was waiting for it.",
+      "The partner running the vote agreed. Only the layout was due, and the numbers can follow.",
+    ],
+    real: [
+      "The 3 clients said no. They expect to hear the firm's position at the conference.",
+      "The review team said no. The work starts in 5 weeks and is already staffed.",
+      "The general counsel said no. The full account is due in 10 days.",
+      "Payroll said no. The letters go out in 6 weeks and cannot be changed afterwards.",
+      "Both clients said no. They choose a firm at the end of the quarter.",
+      "The managing partner said no. The papers go out in 3 weeks and cannot be amended.",
     ],
   },
 };
