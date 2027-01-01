@@ -59,7 +59,8 @@ money can run out, the evidence supports one option, and executives remember
 earlier choices. The JSON has fields for them:
 
 - `deadline` on a question: `real`, `movable` or `none`. Never shown to a player.
-  Imported scenarios cannot offer "Ask to move the date" yet (ADR-0045).
+  Scenarios you build or import cannot offer the option to ask for a later date
+  yet (ADR-0046).
 - `evidenceFavors` on a question: the number of the option the evidence supports,
   counting from 1. Never shown to a player.
 - `memory` on every stage after the first: a `theme` with a `strength` and a

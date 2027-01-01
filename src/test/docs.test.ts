@@ -1,6 +1,6 @@
 /// <reference types="vite/client" />
 import { describe, expect, it } from "vitest";
-import { DATE_REPLIES } from "../scenario-deadlines";
+import { DATE_REQUESTS } from "../scenario-deadlines";
 import { builtInScenarios } from "../scenario-packs";
 import { MAX_SCENARIO_STAGES, MIN_SCENARIO_STAGES } from "../scenario-designer";
 
@@ -25,13 +25,14 @@ describe("the docs match the app", () => {
   );
 
   it.each(["README.md", "SCENARIO_PACKS.md"])(
-    "%s names the scenarios where a player can ask to move a date",
+    "%s says how many scenarios let a player ask to move a date",
     (name) => {
-      const offering = builtInScenarios.filter(({ id }) => id in DATE_REPLIES);
-      expect(offering.length).toBeGreaterThan(0);
+      const offering = builtInScenarios.filter(({ id }) => id in DATE_REQUESTS);
+      const without = builtInScenarios.filter(({ id }) => !(id in DATE_REQUESTS));
       const passage = read(name).split(/\n(?=\n|- |\|)/)
-        .find((part) => /ask to move/i.test(part)) ?? "";
-      expect(offering.filter(({ title }) => !passage.includes(title))).toEqual([]);
+        .find((part) => /ask to move/i.test(part))?.replace(/\s+/g, " ") ?? "";
+      expect(passage).toContain(`${offering.length} of the ${builtInScenarios.length} scenarios`);
+      expect(without.filter(({ title }) => !passage.includes(title))).toEqual([]);
     },
   );
 

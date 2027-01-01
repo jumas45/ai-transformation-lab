@@ -28,6 +28,8 @@ and reopen completed runs stored on the same device.
   is called, vary by stage and by what the question asks (ADR-0030, ADR-0033)
 - Ordered scenario designs containing 2–15 editable stages
 - Stage add, duplicate, rename, remove, and reorder controls
+- A fourth option on questions with a date: ask whoever set it to move it
+  (ADR-0046)
 - Seeded selection of one replay-safe question per stage
 - Guided seven-step question authoring with live player preview and validation
 - Dynamic question choices with a two-choice minimum and add/remove controls

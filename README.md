@@ -66,7 +66,7 @@ program.
 | **Eight dimensions** | Value, momentum, workforce trust, risk exposure, governance, resilience, leadership alignment and transformation debt |
 | **Delayed consequences** | Every option has a second-order effect that lands in a later stage |
 | **Executives who remember** | Five invented executives react to each choice and bring up earlier ones in later stages |
-| **Dates to question** | Some deadlines are real and some were picked for convenience. The evidence says which. In Cloud Velocity you can also ask to move the date, and live with the answer |
+| **Dates to question** | Some deadlines are real and some were picked for convenience. The evidence says which. In 14 of the 15 scenarios you can also ask to move the date, and live with the answer. Agents in Production has no dated questions |
 | **Real cases** | 15 sourced events, shown after a choice in Learning Mode and listed in the report. Most questions have none |
 | **Explainable scoring** | Every metric change traces back to a specific decision, delayed effect or stated rule |
 | **Controlled comparison** | Change one past decision and recalculate the run, with everything else held constant |
@@ -120,8 +120,9 @@ side panel shows the organization's starting position on all eight dimensions.
 
 Each stage presents a decision from a named stakeholder, with a strategic
 tension, evidence you can expand, and at least three credible options, each with
-a cost and a trade-off. You record a rationale for every decision. In Learning
-Mode, a coach's lens appears before you choose.
+a cost and a trade-off. Some questions carry a date, and those have a fourth
+option: go back to whoever set it and ask for more time. You record a rationale
+for every decision. In Learning Mode, a coach's lens appears before you choose.
 
 ![A decision stage with evidence, options and rationale](docs/screenshots/04-decision.png)
 
@@ -133,6 +134,11 @@ Learning Mode adds coaching tied to an enterprise framework. Delayed effects
 from earlier decisions land in later stages.
 
 ![Consequence screen in Learning Mode](docs/screenshots/05-consequence.png)
+
+If you asked to move a date, the answer comes first. A date picked for
+convenience moves. A real one does not, and asking has cost you days and goodwill.
+
+![The answer after asking to move a date](docs/screenshots/18-date-answer.png)
 
 Some choices are followed by a real event that sits close to the question, with a
 link to its source.

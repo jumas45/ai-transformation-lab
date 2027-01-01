@@ -15,7 +15,7 @@ import {
 import { billableHourScenario } from "./scenario-billable-hour";
 import { AGENTIC_STAGE_TITLES, agenticPools } from "./scenario-agentic";
 import { withMemory } from "./scenario-memory";
-import { DATE_REPLIES, stageDate } from "./scenario-deadlines";
+import { DATE_REQUESTS, stageDate } from "./scenario-deadlines";
 import { PRESSURE_FACTS, STAGE_FACTS } from "./scenario-facts";
 import { DEFAULT_SCORING_WEIGHTS } from "./engine";
 
@@ -296,6 +296,11 @@ const DATE_REFUSED: MetricEffect[] = [
   { metric: "riskExposure", delta: 5 },
   { metric: "transformationDebt", delta: 3 },
 ];
+/** Moves the two named metrics of an answer by a few points for one scenario. */
+function adjusted(effects: MetricEffect[], metrics: string[], by: number): MetricEffect[] {
+  return effects.map((effect) =>
+    metrics.includes(effect.metric) ? { ...effect, delta: effect.delta + by } : effect);
+}
 const DATE_REFUSED_COST: DelayedEffect[] = [
   {
     afterRounds: 1,
@@ -1588,7 +1593,7 @@ const OPTION_SHAPES: Record<
 };
 
 /**
- * Going back to whoever set the date (ADR-0045). The wording is the
+ * Going back to whoever set the date (ADR-0046). The wording is the
  * same for both kinds of date, so only the evidence says which answer to expect.
  */
 function askToMove(
@@ -1596,17 +1601,21 @@ function askToMove(
   scenarioId: string,
   movable: boolean,
 ): DecisionOption[] {
-  const replies = DATE_REPLIES[scenarioId];
-  if (!replies) return [];
+  const request = DATE_REQUESTS[scenarioId];
+  if (!request) return [];
+  const yes = adjusted(
+    DATE_MOVED, ["leadershipAlignment", "workforceTrust"], request.yesGain ?? 0);
+  const no = adjusted(
+    DATE_REFUSED, ["workforceTrust"], -(request.rushCost ?? 0));
   return [
     {
       ...option(
         `${context.prefix}-ask`,
-        "Ask to move the date",
-        "Go back to whoever set the date, explain what more time would buy, and plan around the answer.",
+        request.title,
+        request.summary,
         "A yes buys time to do it properly. A no costs days and some goodwill.",
         Math.round(context.investment * 0.9),
-        movable ? DATE_MOVED : DATE_REFUSED,
+        movable ? yes : no,
         ["ask", context.profileId],
         context.framework,
         movable
@@ -1615,7 +1624,7 @@ function askToMove(
         "Before asking, write down who chose the date, why, and what is lost if it slips.",
         movable ? DATE_MOVED_PAYOFF : DATE_REFUSED_COST,
       ),
-      reply: replies[movable ? "movable" : "real"][context.stageIndex],
+      reply: request[movable ? "movable" : "real"][context.stageIndex],
     },
   ];
 }

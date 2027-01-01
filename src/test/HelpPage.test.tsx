@@ -45,6 +45,7 @@ describe("HelpPage readability", () => {
 
     expect(terms).toEqual([
       "Evidence",
+      "Dates",
       "Choices",
       "Immediate effects",
       "Delayed effects",

@@ -1,6 +1,6 @@
 # ADR-0045: A player can ask to move a date
 
-- Status: Accepted
+- Status: Superseded by ADR-0046
 - Date: 2027-01-01
 
 ## Context

@@ -41,7 +41,7 @@ The app is layered so the simulation logic has no React or storage dependencies.
 
 - **Scenario content model (`src/scenario.ts`)** — types for `PlayableScenario` (stages, rounds, `roundVariants`, scoring weights, threshold guidance) and its `DecisionOption`s with immediate `effects` and `delayedEffects`. Also exports the hand-authored `siliconHorizonScenario` as the reference scenario.
 
-- **Built-in scenarios (`src/scenario-packs.ts`)** — generates the industry and reusable "core" scenarios from compact `ScenarioPackDefinition`s via `createScenarioPack`, then `expandQuestionPools` adds seeded variants. `builtInScenarios` (industry + core) is the registry consumed by the app.
+- **Built-in scenarios (`src/scenario-packs.ts`)** — generates the industry and reusable "core" scenarios from compact `ScenarioPackDefinition`s via `createScenarioPack`, then `expandQuestionPools` adds seeded variants. `builtInScenarios` (industry + core) is the registry consumed by the app. `src/scenario-deadlines.ts` holds the real and movable dates, and the option to ask for a later one.
 
 - **Authoring (`src/scenario-designer.ts`)** — pure logic for the versioned question library and scenario lifecycle (draft → published → inactive). Questions are published as **immutable revisions** keyed by `questionId` + `version`; scenarios pin exact question IDs and versions. `materializeScenarioDesign` turns a stored `ScenarioDesign` into a `PlayableScenario`; `selectPlayableScenarioDesigns` filters to playable ones.
 

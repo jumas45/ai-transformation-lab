@@ -21,9 +21,11 @@ while (state.phase !== "complete") {
   if (state.phase === "consequence") state = engine.continueSimulation(state, scenario);
 }
 const first = state.decisions[0];
+// The cheapest alternative, so the later choices stay affordable in the replay.
 const other = engine
   .resolveScenarioRound(scenario, state, 0)
-  .options.find((o) => o.id !== first.optionId)!;
+  .options.filter((o) => o.id !== first.optionId)
+  .sort((a, b) => a.budgetCost - b.budgetCost)[0];
 const replay = engine.buildCounterfactual(scenario, config, state.decisions, 0, other.id);
 const trajectory = buildTrajectory(state, scenario);
 
